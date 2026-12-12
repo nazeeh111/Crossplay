@@ -1,0 +1,54 @@
+\section{How much survives a swap?}\label{sec:results}
+Table~\ref{tab:main} covers all trained teams. Across methods the
+scheduling score changed from \rv{Snative}\% with the native partner to
+\rv{SrawCI}\% with a replacement. On circuits the corresponding change
+was from \rv{Cnative}\% to \rv{CrawCI}\%. Independently resampling the
+sender's clue gave \rv{Sblind}\% and \rv{Cblind}\%. These blind scores
+preserve each sender's message frequencies.
+
+\begin{table}[ht]
+\centering
+\caption{All focal policies against unanchored replacements, $K=L=1$.
+Numbers are percentages. $S$ is native accuracy, $X$ is raw transfer,
+$W$ is the mean of per-team directed minima, $G$ is the gap in percentage
+points and $T$ uses both complete dictionaries. Each trained row uses
+24 focal pairs. Scripts each supply one. The pooled row excludes scripts.}
+\label{tab:main}
+\vspace{5pt}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}l*{10}{r}@{}}
+\toprule
+&\multicolumn{5}{c}{Scheduling}&\multicolumn{5}{c}{Circuit repair}\\
+\cmidrule(lr){2-6}\cmidrule(l){7-11}
+Training & $S$ & $X$ & $W$ & $G$ & $T$ & $S$ & $X$ & $W$ & $G$ & $T$\\
+\midrule
+\CPMain
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Which role changes?}
+Replacing only the executor gave \rv{Sreplace_executor}\% on scheduling
+and \rv{Creplace_executor}\% on circuits. Replacing only the planner gave
+\rv{Sreplace_planner}\% and \rv{Creplace_planner}\%.
+Every focal team scored zero on at least one of its 120 directed swaps.
+A small mean gap can
+be misleading when a method already has low native accuracy.
+
+\paragraph{A different family.}
+With gated replacements the averages were \rv{Sgated}\% and
+\rv{Cgated}\%. With outer-product replacements they were
+\rv{Sproduct}\% and \rv{Cproduct}\%. The partner's training method
+also changes the mix of skills. Pooling both architectures, credit-trained
+partners yielded \rv{Scredit}\% and \rv{Ccredit}\%, compared with
+\rv{Sind-fixed}\% and \rv{Cind-fixed}\% for independent fixed ES.
+These comparisons include differences in replacement competence.
+
+\paragraph{One real clue.}
+In a post hoc check we kept the native weights and drew one missing clue
+independently from its marginal. With only the planner's clue, accuracy
+was \rv{Splanner_clue}\% and \rv{Cplanner_clue}\%. With only the executor's
+clue it was \rv{Sexecutor_clue}\% and \rv{Cexecutor_clue}\%. These are
+achieved scores for a fixed imputation rule. Section~\ref{sec:game}
+gives the best possible scores with one private view.

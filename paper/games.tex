@@ -1,0 +1,49 @@
+\section{A test with no hidden solver advantage}\label{sec:game}
+A request is a pair $(x,y)$. The planner observes $x$, sends a word $m$, and
+the executor sees $(y,m)$ and selects $a$. Each private prompt names the game.
+Labels, message symbols and actions use $\mathcal A=\{0,1,2\}$. We sample uniformly
+over legal pairs. Each model sees only its own prompt and no written rules.
+
+\paragraph{Scheduling.}
+The planner knows one blocked slot $x$ and the executor knows a different
+blocked slot $y$. There are six requests. The referee accepts actions in
+$\mathcal A$ that avoid both blocks. A separate solver returns $3-x-y$.
+Given either block, two answers remain equally likely.
+
+\paragraph{Simulated circuit repair.}
+The planner knows which lamp $x$ should light. The executor sees a permutation
+$y$ mapping three switch positions to lamps. The only repair is to reset
+the selector. The referee routes the one-hot input for $a$ through the
+wires and compares all three output bits with the requested pattern.
+The solver computes $y^{-1}(x)$. Each of the 18 requests has one solution.
+Given either the lamp or the wiring, all three actions are equally likely.
+This game changes the executor's computation and removes correlations
+between the private inputs. It shares the scheduling game's channel symmetry.
+
+\paragraph{Delayed score.}
+We sample $K$ requests independently. Write $f(x,y)$ for the solver's
+answer. The only training observation from a rollout is
+\begin{equation}\label{eq:reward}
+ R=\prod_{r=1}^K {\bf 1}\{a_r=f(x_r,y_r)\}.
+\end{equation}
+The simulator finishes every request, even after an error. There is no
+cross-request memory. If a pair succeeds on a fraction $s$ of requests,
+its exact episode score is $s^K$. Solo upper bounds are therefore $2^{-K}$
+and $3^{-K}$ in the two games. A separate blind control resamples the
+planner's input independently. This preserves its message frequencies.
+
+\paragraph{Scoring gate.}
+Before learning, we enumerated legal actions under each referee and
+checked uniqueness and agreement with the solver. We tested two protocols.
+One sends $x$ and one sends $(x+1)\bmod 3$. Each receiver undoes its own
+encoding. If a foreign message decodes to the receiver's block, it chooses
+$(y+2)\bmod 3$. For one request, the raw scores are
+\begin{equation}
+ S_{\rm schedule}=\begin{pmatrix}1&1/2\\0&1\end{pmatrix},\qquad
+ S_{\rm circuit}=\begin{pmatrix}1&0\\0&1\end{pmatrix}.
+\end{equation}
+Rows choose the planner and columns the executor, with the literal code first.
+Rewriting the message for its destination gives four ones in each game.
+The learned pilot at seed 110 produced two perfect scheduling teams and
+three perfect circuit teams. For distinct codes, swaps scored $0/6$ and
+$6/18$ respectively, with complete recovery. These checks preceded expansion.

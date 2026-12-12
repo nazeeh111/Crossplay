@@ -1,0 +1,60 @@
+\section{Two perfect native teams can disagree}\label{sec:matched}
+On scheduling, \rv{Sfocal} perfect focal teams met \rv{Spartners}
+perfect replacements. Of \rv{Sdirected} directed swaps, \rv{Slost}
+lost accuracy. The mean was \rv{SmatchrawCI}\%.
+The analogous circuit comparison paired \rv{Cfocal} teams with
+\rv{Cpartners} partners. Of \rv{Cdirected} swaps, \rv{Clost} lost
+accuracy, leaving \rv{CmatchrawCI}\%. Only \rv{Sidentical} of
+\rv{Spaired} scheduling pairs and \rv{Cidentical} of \rv{Cpaired}
+circuit pairs used identical codes. All perfect pairs recovered after
+complete calibration, as the proposition predicts.
+
+\begin{figure}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}r*{6}{c}@{\hspace{20pt}}r*{6}{c}@{}}
+\multicolumn{7}{c}{Scheduling}&\multicolumn{7}{c}{Circuit repair}\\[3pt]
+\CPMaps
+\end{tabular}
+\caption{Mean raw accuracy in percent by sender code. Rows use the
+incoming planner, columns the receiver's native planner. Code 021
+sends 0, 2, 1 for labels 0, 1, 2. Darker cells have higher scores.
+All 36 code combinations occur in each game.}
+\label{fig:code}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\caption{Matched pairs grouped by relative permutation. One uses a
+single aligned example. Null averages both compatible completions.
+Both score only meanings withheld from calibration. Full uses all three for
+calibration. Scores are percentages. Counts are directed.}
+\label{tab:partial}
+\vspace{4pt}
+\small
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Game & Code relation & Swaps & Raw & One & Null & Full\\
+\midrule
+\CPPartial
+\bottomrule
+\end{tabular}
+\end{table}
+
+A uniform draw over all six maps scores \rv{Smatchuniform}\% and
+\rv{Cmatchuniform}\%. The raw advantage over it was
+\rv{Smatchraw_excessCI} and \rv{Cmatchraw_excessCI} points.
+One example gave \rv{Smatchone}\%
+and \rv{Cmatchone}\% on the two withheld meanings. Its excess over
+the compatible-map null was \rv{Smatchone_excessCI} and
+\rv{Cmatchone_excessCI} percentage points. Preserving the remaining
+symbol identities favors some code relations. It cannot, on its own,
+resolve the ambiguity between the two completions.
+
+Dropping anchor-trained focal teams in a post hoc check left raw
+means of \rv{Snoanchor}\% and \rv{Cnoanchor}\%. The one-example
+advantages became \rv{Snoanchorone} and \rv{Cnoanchorone} points.
+Requiring credit PG on both sides gave raw scores of \rv{Sonlycredit}\% and
+\rv{Conlycredit}\% over \rv{Sonlycreditn} and \rv{Conlycreditn}
+directed swaps. Both checks retain the perfect-native requirement.

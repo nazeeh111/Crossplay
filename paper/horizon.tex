@@ -1,0 +1,56 @@
+\section{A check on effective horizon}\label{sec:horizon}
+Liang et al.~\cite[Sec.~3 and App.~A]{liang} study gradient noise
+projected onto the row space of reward-bearing logits. Their uniform
+proxy is $T_{\rm eff}=k+\gamma\beta F$, with $k$ decisions, $F$ fillers,
+projected overlap $\gamma$ and relative squared credit $\beta$.
+The general expression also includes a relative score energy.
+They find that enough credited overlapping filler can favor ES in a
+controlled problem. They measure horizons on 20 tasks. At equal sample
+counts, policy gradients lead or tie on all 14 tasks where both methods
+were trained. The longer Terminal-Bench comparison uses different
+budgets. We examine two steps in Appendix~A, equation~(10).
+
+\paragraph{Additivity requires a condition on other credits.}
+Let $P$ be the projector, $\psi_t$ a score and $Z_t=A_t P\psi_t$.
+The exact decomposition is
+\begin{equation}
+ {\rm tr}\,{\rm Cov}\bigg(\sum_t Z_t\bigg)=
+ \sum_t {\rm tr}\,{\rm Cov}(Z_t)+
+ 2\sum_{s<t}\mathbb E\langle Z_s-\mathbb EZ_s,Z_t-\mathbb EZ_t\rangle .
+\end{equation}
+Appendix A assumes independent tokens given the parameters, a reward
+that ignores fillers and a filler's advantage independent of its own
+token. These conditions allow another token's advantage to depend on
+that filler. Take independent fair Bernoulli draws $D,U,V$ with a
+shared logit of zero, reward $D$ and advantages $D-1/2,D-V,D-U$.
+The three projected contributions in this one-dimensional model are
+\[
+ (D-1/2)^2,\qquad (D-V)(U-1/2),\qquad (D-U)(V-1/2).
+\]
+Enumerating the eight outcomes gives mean total gradient $1/4$.
+The two filler terms have covariance $1/16$ even at fixed $D$. The diagonal sum is
+$1/4$, while the actual variance is $3/8$. This is a counterexample to
+the general zero-cross-term step. It leaves the ordinary terminal-credit
+experiment intact. A sufficient condition for that step is zero
+conditional mean of each filler score given all other terms and its
+credit. Independent filler draws absent from \emph{every} advantage
+satisfy this condition in the independent-token setting.
+With varying contexts the filler contribution is the joint moment
+$\mathbb E[A_t^2\|P\psi_t\|^2]$. Factoring that moment requires
+independence or conditioning on the shared context.
+
+\paragraph{Normalization is a separate assumption.}
+Give $D$ and $F$ independent fillers the same credit $D-b$ and the same
+Bernoulli score rule. The variance of the sum is exactly
+\begin{equation}
+ V(F,b)=\frac{(1-2b)^2}{16}+
+ F\,\frac{(1-b)^2+b^2}{8}.
+\end{equation}
+At $b=1/2$ the decision contribution is constant. Each filler adds
+$1/16$, but the variance ratio to $F=0$ is undefined. At $b=0$ that
+ratio is $1+2F$, even though the overlap, credit and energy ratios all
+equal one. A decision's centered variance need not equal the product
+of its credit and score second moments. The proxy can be useful without
+being an identity. With seven fillers and $b=0$ the variance ratio
+is 15, compared with 8 from the proxy. Masking filler credit or projecting disjoint filler
+parameters away removes the increment in both examples.

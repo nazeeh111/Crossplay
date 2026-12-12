@@ -1,0 +1,54 @@
+\section{Training interventions}\label{sec:contrasts}
+For paired differences we keep the same focal initializations, Gaussian
+planner draws, input batches and action uniforms in all four ES cells.
+Let $A,B,C,D$ denote independent fixed, shared fixed, independent
+rotating and shared rotating scores. Sharing is
+$(B-A+D-C)/2$, rotation is $(C-A+D-B)/2$ and the interaction is
+$(D-C)-(B-A)$.
+
+\begin{table}[ht]
+\centering
+\caption{Paired changes in raw transfer in percentage points with
+95\% crossed seed intervals. The final row changes the partner panel.
+Projection uses fixed pairing and independent perturbations.}
+\label{tab:contrasts}
+\vspace{5pt}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Contrast & Scheduling & Circuit repair\\
+\midrule
+\CPEffects
+\bottomrule
+\end{tabular}
+\end{table}
+
+Every unanchored interval in Table~\ref{tab:contrasts} includes zero.
+Sharing reduced mean raw scores slightly in both games. Rotation's
+native effects were \rv{Srotationnative} and \rv{Crotationnative}
+points. Under independent noise, mean scores against
+the full training cohort, including self-play, were \rv{Sind-rotatecohort}\% and
+\rv{Cind-rotatecohort}\%. Under shared noise they were
+\rv{Sshared-rotatecohort}\% and \rv{Cshared-rotatecohort}\%.
+Thus a smaller self-play gap under rotation need not indicate better
+coordination with strangers.
+
+\paragraph{Common checkpoints.}
+For every final ES pair we also evaluated both kernels at those same
+weights using 128 paired Gaussian draws. We integrated the categorical
+message and action probabilities over the exact task support. Across
+the \rv{Spairprobe} factorial pairs per game, mean $J_S-J_I$ was \rv{Sdelta} points on
+scheduling and \rv{Cdelta} on circuits. Monte Carlo standard errors
+for these averages were \rv{Saggregate_mc_se} and
+\rv{Caggregate_mc_se} points. Similar scores at an endpoint would not
+establish equal update directions during learning.
+
+\paragraph{A convention supplied through partners.}
+Against anchor-trained replacements, anchor training scored
+\rv{Sanchoranchored}\% and \rv{Canchoranchored}\%. The same focal
+policies scored \rv{Sanchorunanchored}\% and \rv{Canchorunanchored}\%
+against unanchored replacements. Both groups contain unseen checkpoints.
+All 30 anchor-trained partners were perfect in each game. Only
+\rv{Spartners} and \rv{Cpartners} of 60 unanchored partners were
+perfect. The cross-panel change combines competence and convention.
+Only the matched comparison isolates code agreement.

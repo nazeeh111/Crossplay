@@ -1,0 +1,57 @@
+\section{Partner selection and uncertainty}\label{sec:eval}
+We fixed the comparison rules after the pilots and before generating the
+replacement panels. The primary grid uses $K=L=1$, with $L$ the number
+of generated symbols per request. Only the first is actionable.
+Eight seed blocks, ten training methods
+and three member indices give 240 focal teams per game. We keep every
+last checkpoint, including failed learners. We hash all focal weights,
+the solver, model, trainer, scoring code, pilot and tuning records. We
+verify these hashes before generating partners and again after scoring.
+The release records a separate digest for the analysis code.
+
+\paragraph{Open panel.}
+For each game, five new seed blocks cross two model families with
+independent fixed ES, credit policy gradients and anchor training.
+Each cell contains three pairs. The primary panel comprises 60 unanchored
+partners. The other 30 partners are a separate positive control with
+a known convention. All 90 are unseen checkpoints. Only the outer-product
+family is absent from focal training. Both families share a vocabulary,
+local normalization and synthetic corpus. Neither the agent nor the
+translator updates any weights at evaluation.
+
+The literal protocol and a one-shot coding-agent policy complete the
+$332\times332$ primary matrix. We reused the original one-shot
+submission from a coding agent given the game brief. It passed 48 of 48
+scripted requests across two games and two lengths. Both scripts
+send the literal label. On an inconsistent scheduling message the
+coding agent takes $(y+1)\bmod 3$ instead of $(y+2)\bmod 3$.
+This compares executable conventions under the same swaps. Chirra
+et al.~\cite{chirra} use a larger iterative search budget.
+
+\paragraph{Two questions.}
+The main comparison estimates~\eqref{eq:scores} without conditioning
+on success. The second comparison selects all focal--panel pairs
+with two perfect native scores. It weights each eligible ordered
+pair equally, so a method with more perfect teams contributes more.
+This selection diagnoses a failure mechanism. It cannot rank methods
+by their probability of learning a transferable policy.
+In particular, only \rv{CESperfect} of 96 focal circuit teams in the
+ES factorial were perfect, compared with \rv{SESperfect} in scheduling.
+Among the perfect circuit replacements, \rv{CPGpartners} used credit
+gradients and just \rv{CESpartners} used independent ES.
+
+\paragraph{Uncertainty.}
+We resample entire focal and partner seed blocks independently, retaining
+their Cartesian product as in the pigeonhole bootstrap~\cite{owen}.
+Each of 10,000 draws uses the same indices across methods and both
+directions. We recompute ratios within draws, exclude empty denominators
+and record the valid count. We report percentile 95\% intervals.
+For the weakest partner we resample focal blocks alone, holding the
+finite set of alternatives fixed. The intervals are exploratory, with
+few independent blocks and no multiplicity correction. Enumerating
+more requests cannot remove uncertainty about the choice of partner.
+
+A second, private panel follows the same rules with disjoint seeds.
+This article reports only the open evaluation. A released panel can
+serve as development data for future work. A new blind comparison
+requires fresh partners retained by the evaluator.

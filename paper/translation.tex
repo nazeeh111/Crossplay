@@ -1,0 +1,59 @@
+\section{What translation can identify}\label{sec:translation}
+Write $p_i(x)$ for team $i$'s greedy sender and $e_j(y,m)$ for team $j$'s
+greedy receiver. Let $S_{ij}$ denote the score of $(p_i,e_j)$. For panel
+$\mathcal P$, we report a focal team's raw transfer, weakest directed result
+and self-play gap,
+\begin{equation}\label{eq:scores}
+ X_i=\frac{1}{2|\mathcal P|}\sum_{j\in\mathcal P}(S_{ij}+S_{ji}),\quad
+ W_i=\min_{j\in\mathcal P}\min(S_{ij},S_{ji}),\quad
+ G_i=S_{ii}-X_i .
+\end{equation}
+For calibration we observe pairs of outputs from the two \emph{native}
+senders for aligned meanings $x\in H$. With $H=\mathcal A$ the map from
+planner $i$ to executor $j$ is the first maximizing permutation in lexicographic order,
+\begin{equation}\label{eq:map}
+ \tau_{ij}=\arg\max_{\tau\in\Pi_3}
+ \sum_{x\in H}{\bf1}\{\tau(p_i(x))=p_j(x)\}.
+\end{equation}
+Here $\Pi_3$ contains all six permutations. We replace $m$ by $\tau_{ij}(m)$ without a reward query or access to receiver
+decisions. This requires the sender normally paired with $e_j$.
+
+\paragraph{Proposition.}
+If $S_{ii}=S_{jj}=1$, then $S_{ij}=1$ if and only if $p_i=p_j$.
+Complete dictionary calibration always restores accuracy one.
+
+\emph{Proof.}
+Any two distinct planner inputs share an executor observation that
+requires different answers. In scheduling, use the third slot as the block.
+In the circuit, use any wiring. A perfect sender is injective, hence a
+permutation. A perfect receiver cannot change the decoding of any
+symbol while preserving all legal answers. More explicitly, if
+$p_i(x)=p_j(x')$ with $x\ne x'$, choose the distinguishing observation.
+Receiver $j$ must give the answer for $x'$ and therefore fails on $x$.
+Conversely, identical codes reproduce native messages. In~\eqref{eq:map}
+the unique maximizer is $p_j\circ p_i^{-1}$, which does the same.
+\hfill\rule{.5em}{.5em}
+
+\paragraph{What one example buys.}
+For one anchor $h$, align $p_i(h)$ to $p_j(h)$ by interchanging those
+symbols, using identity if equal. Score only $x\ne h$, then average over
+$h$. Two permutations fit the example. A fair null chooses uniformly
+between them. One is exact and the other swaps the two unseen meanings.
+Two anchors would already determine the third by elimination.
+
+For a perfect circuit receiver, the null scores $1/2$ on unseen meanings.
+For scheduling define $c_j=\sum_y{\bf1}\{e_j(y,p_j(y))\ne y\}$.
+The wrong completion can succeed only when it decodes the receiver's
+own blocked slot. Across the $3\cdot4$ held-out requests, each such response
+that avoids $y$ succeeds once. Thus the one-anchor null scores
+$1/2+c_j/24$. A uniform draw over all six maps scores $1/3+c_j/18$
+on scheduling and $1/3$ on circuits. We verified these counts over all
+36 code pairs and all 27 scheduling fallback tables.
+
+\paragraph{Why this control is stringent.}
+With an identical code, the one-example rule changes nothing.
+For a transposition it recovers both unseen meanings when the example
+involves either exchanged symbol. For a three-cycle, it never identifies
+the correct completion. Circuit accuracy on unseen meanings is therefore
+$1$, $2/3$ or $0$, respectively. A single-example gain can reflect the
+frequency of these relations even without a compositional skill.

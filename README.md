@@ -4,13 +4,13 @@
 
 Crossplay is a CPU benchmark and trainer for pairs of small, open-weight language models. A planner and an executor see different clues. The team receives one score after the last action. The benchmark freezes both roles, replaces one at a time, then changes only the symbols in transit.
 
-[Partner explorer](explorer.html) · [Training design](DESIGN.md) · [Model card](MODELS.md)
+[Read the paper](paper/paper.pdf) · [Download LaTeX](paper/source.zip) · [Partner explorer](explorer.html) · [Training design](DESIGN.md) · [Model card](MODELS.md)
 
 ## What transferred
 
-**Most teams learned a private convention.** For the pairs below, both native teams solved every request. Only 18.9% of matched scheduling pairs and 16.5% of matched circuit pairs used the same code. The raw column measures compatibility with an unseen partner. The final column uses the original senders' complete dictionaries. These are results from the reproducible open panel.
+**Most pairs of perfect teams used different codes.** The same six codes recur across teams. For the pairs below, both native teams solved every request. Only 18.9% of matched scheduling pairs and 16.5% of matched circuit pairs used the same code. The raw column measures compatibility with an unseen partner. The final column uses the original senders' complete dictionaries. These are results from the reproducible open panel.
 
-| Game | Native | Raw swap | One example, unseen meanings | Full dictionary |
+| Game | Native | Raw swap | One example, withheld meanings | Full dictionary |
 |---|---:|---:|---:|---:|
 | Scheduling | 100% | 37.1% [32.1, 42.1] | 53.8% | 100% |
 | Circuit repair | 100% | 33.9% [31.4, 36.0] | 51.4% | 100% |
@@ -24,9 +24,11 @@ The matched comparison covers 10,492 directed swaps in scheduling and 4,590 in c
 | Scheduling | 84.4% | 35.5% | 49.0 | 0.0% | 78.7% |
 | Circuit repair | 76.6% | 33.5% | 43.2 | 0.0% | 74.4% |
 
-Sharing perturbations and rotating partners produced no clear improvement in raw transfer. Rotation lowered mean native accuracy. All 24 anchor-trained teams per game scored 100% with every one of 30 unseen partners trained on the same protocol. Against unanchored replacements their averages fell to 38.8% and 30.3%. A common rule helped when both sides had learned it.
+Sharing perturbations and rotating partners produced no clear improvement in raw transfer. Rotation lowered mean native accuracy. All 24 anchor-trained teams per game scored 100% with every one of 30 unseen partners trained on the same protocol. Against unanchored replacements their averages fell to 38.8% and 30.3%. The replacement groups differ in both competence and code choice.
 
-A [post hoc check](verification/sensitivity.json) removes the focal teams exposed to that rule and repeats the comparison for credit-trained teams alone. It also measures achieved accuracy with only one real clue. With only the planner’s clue, the native pair scored 35.1% and 33.3% under independent imputation. With only the executor’s clue it scored 37.7% and 33.3%. The theoretical ceilings are 50% and 33.3%.
+Two [post hoc checks](verification/sensitivity.json) keep the perfect-native requirement. Excluding focal teams trained with the shared protocol left raw scores of 35.0% and 35.2%. Restricting both sides to role-level credit training gave 34.1% and 34.6%.
+
+A separate control uses all focal teams. With only the planner’s clue, native pairs averaged 35.1% and 33.3% under independent imputation. With only the executor’s clue it scored 37.7% and 33.3%. The theoretical ceilings are 50% and 33.3%.
 
 The models use three-word contexts and constrained outputs. These games test new partners on the original request distribution. Both the tiny vocabulary and the absence of negotiation limit how far the results generalize.
 
@@ -40,7 +42,7 @@ python3 replay.py --write work/recomputed
 python3 audit.py
 ```
 
-The first command enumerates the solver and referee, measures the single-view ceilings and plays the two fixed conventions. The second recomputes **352,064 raw and 352,064 translated scores**, verifies every action against the recorded traces and writes the 16 wide CSVs to `work/recomputed/`. The third independently checks the primary metrics, matched swap counts and calibration baselines.
+The first command checks the solver against the referee on every request, measures the single-view ceilings and plays the two fixed conventions. The second recomputes **352,064 raw and 352,064 translated scores**, verifies every action against the recorded traces and writes the 16 wide CSVs to `work/recomputed/`. The third independently checks the primary metrics, matched swap counts and calibration baselines.
 
 The two scripted conventions send a literal label or its cyclic shift. Rows choose the planner and columns the executor.
 
@@ -86,9 +88,11 @@ The open experiment used 358 runs and 49,489,920 team scores. The design budgets
 
 **Privacy.** The published panel is reusable development data. A new sealed run draws disjoint seeds after verifying its focal checkpoint manifest. Keep the resulting private directory outside any distribution. Neither the privately evaluated partners nor their outputs are part of the public data.
 
-## Rebuild the viewer
+## Rebuild the paper and viewer
 
-Run `python viewer/build.py` and `node viewer/verify.js < explorer.html` to verify the offline matrix and one-example calculations against the traces and calibration results.
+With the open artifacts in place, run `python paper/build_tables.py`, then `python paper/package.py`. This creates the submission archive, extracts it and compiles the enclosed `main.tex` using pdfLaTeX. The optional `--both` checks the archive with an offline Tectonic installation as well. The bibliography is included in the source.
+
+Run `python viewer/build.py` and `node viewer/verify.js < explorer.html` to verify the offline matrix and one-example calculations against the traces and calibration results. Run `node viewer/test_controls.js` for the controller tests, including role reversal, empty filters, keyboard navigation and the worked circuit example.
 
 ## Evidence
 

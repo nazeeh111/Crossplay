@@ -1,0 +1,61 @@
+\section{Reproduction, costs and limits}\label{sec:cost}
+\paragraph{Single-agent check.}
+Before the main study we ran a small full-parameter version of
+Qiu et al.~\cite[Algorithm~1]{qiu}. A separate feedforward word model
+uses the concatenated embeddings of three words and a 24-unit tanh
+layer. We pretrain on 658 synthetic text windows and perturb its entire
+2,382-dimensional FP32 parameter vector as one tensor. For each
+generation with $n=48$ Gaussian perturbations we take the one-sided
+update
+\[
+ r_i=R(\theta+0.08z_i),\qquad
+ \theta\gets\theta+\frac{0.04}{n}\sum_i
+ \frac{r_i-\bar r}{\sqrt{n^{-1}\sum_j(r_j-\bar r)^2}+10^{-8}}z_i .
+\]
+Here $R$ is accuracy plus a constant format score of 0.1. The reference
+worker restarts its generator per parameter tensor. Flattening makes
+the distribution unambiguous. We replayed the full 80 generations with
+the pinned worker using the same candidate prompts and seeds.
+
+In the reduced Countdown task the model receives two operands and a
+target and chooses addition, subtraction or multiplication. The grammar
+fixes operand order and ensures legal formatting. Splitting by operand
+pair gave 27 training and 12 held-out expressions. Accuracy rose from
+$10/27$ to $18/27$ in training but fell from $6/12$ to $4/12$ on held-out
+expressions. Every generation mean agreed with the reference implementation.
+The maximum final weight difference was $3.58\times10^{-7}$. This checks
+the update on a small example. The original task requires expression
+generation at a much larger model scale.
+
+\paragraph{Cost.}
+The open study used \rv{runs} runs including the formal pilot, tuning,
+focal grid and open panel. These consumed \rv{terminal_calls} terminal
+scores and \rv{logical_outputs} logical outputs, counting $K(L+1)$
+per scored episode including counterfactuals. Summed training timers
+were \rv{cpu_s} process seconds and \rv{elapsed_s} elapsed seconds
+with one Torch thread on Apple silicon. Pretraining took \rv{pretime}
+additional elapsed seconds. Matrix export and evaluation took
+\rv{evaltime}, aggregation \rv{analtime} and probes \rv{probetime} seconds.
+The private panel budget adds 60 runs and 8,294,400 scores. Forty exploratory
+runs add 6,497,280 scores. Each single-agent implementation scored
+103,680 candidate prompts. Local and reference runs took \rv{single}
+and \rv{reference} seconds. These timers exclude setup, prior research,
+independent rechecks and writing. No paid training service was used.
+Electricity and host inference costs were unavailable.
+
+\paragraph{Data and code.}
+The \href{https://github.com/nazeeh111/Crossplay/tree/184fe6e0e5994ba26157ce54c93ea3cdee3b2cf7}{public archive at revision \texttt{184fe6e}}
+includes the trainer, both word models, the complete open weights
+and \rv{pairs} ordered pairings across eight grids. From its root,
+\texttt{python3 replay.py} recomputes both scores and checks every
+action. Add \texttt{--weights} to decode policies from the tensors.
+The archive excludes the private evaluation and upstream worker.
+
+\paragraph{Limits.}
+All partners share a small alphabet. Learning the complete table
+is feasible, and the tasks test the same permutation ambiguity.
+A real replacement may also fail to reason, interpret instructions
+or adapt to a changed world. Raw swaps measure compatibility here.
+The calibration test identifies one repairable source of loss.
+A fairer test of general semantic translation would require compositional
+meanings withheld both from training and from calibration.

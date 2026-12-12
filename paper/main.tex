@@ -1,0 +1,33 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,margin=1in,headheight=14pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Measuring coordination after a partner swap},
+ pdfauthor={},pdfsubject={Zero-shot coordination in finite communication games}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\renewcommand{\arraystretch}{1.14}
+\setlength{\tabcolsep}{5pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\score}[1]{\ensuremath{#1\%}}
+\newcommand{\codecell}[2]{\begingroup\setlength{\fboxsep}{2.8pt}\colorbox[gray]{#1}{\makebox[17pt]{\ifdim#1pt<.52pt\color{white}\fi #2}}\endgroup}
+\newcommand{\papersection}[1]{\clearpage\input{#1}}
+\input{numbers}
+\begin{document}
+\input{opening}
+\papersection{games}
+\papersection{translation}
+\papersection{training}
+\papersection{es}
+\papersection{evaluation}
+\papersection{results}
+\papersection{matched}
+\papersection{contrasts}
+\papersection{horizon}
+\papersection{length}
+\papersection{reproduction}
+\papersection{references}
+\end{document}

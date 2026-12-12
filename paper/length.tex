@@ -1,0 +1,67 @@
+\section{Longer messages and more required actions}\label{sec:length}
+Each request uses $L$ categorical draws from the planner's distribution
+at the same prompt. We hold bandwidth fixed by sending only the first
+symbol to the action rule. In unmasked PG the others receive credit
+even though they cannot change the action given the first draw.
+This is a controlled test of irrelevant score terms. It does not simulate
+additional reasoning. Varying $K$ changes the number of required actions
+and the sparsity of the all-correct reward.
+
+\begin{table}[ht]
+\centering
+\caption{Eight generated symbols minus one, in percentage points.
+The same four focal seed blocks enter each contrast. $S$ denotes
+native and $X$ unassisted replacement accuracy. For masked policy
+gradients the one-symbol reference is ordinary terminal training.}
+\label{tab:length}
+\vspace{5pt}
+\small
+\begin{tabular}{@{}l*{8}{r}@{}}
+\toprule
+& \multicolumn{4}{c}{Scheduling} & \multicolumn{4}{c}{Circuit repair}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+&\multicolumn{2}{c}{$K=1$}&\multicolumn{2}{c}{$K=2$}
+&\multicolumn{2}{c}{$K=1$}&\multicolumn{2}{c}{$K=2$}\\
+& $S$ & $X$ & $S$ & $X$ & $S$ & $X$ & $S$ & $X$\\
+\midrule
+\CPLength
+\bottomrule
+\end{tabular}
+\end{table}
+
+At $K=2$ longer output lowered mean native terminal-PG accuracy in
+both games. Independent ES moved in the opposite direction. ES never
+uses the extra symbols in its update. Changing $L$ also changes the
+random stream, and each comparison has just four seed blocks.
+These shifts do not establish that ES benefits from longer messages.
+
+\paragraph{Exact planner variance at a fixed checkpoint.}
+The action depends on the first message, so we condition on the request,
+payload and action. For $K=1$ let $\mu=\mathbb E R$ and let $B$ denote the
+mean of the other 383 terminal rewards. Write $\psi_x(m)$ for the planner
+log-probability gradient and $I_x=\mathbb E_{m\mid x}\|\psi_x(m)\|^2$.
+Conditional independence of each unused draw gives a trace variance
+increment per filler of
+\[
+ \mathbb E[(R-B)^2 I_x]
+ =\mathbb E\!\left[\left((R-\mu)^2+
+       \frac{\mu(1-\mu)}{383}\right)I_x\right].
+\]
+At each of 24 terminal-PG endpoints per game trained with $L=1$,
+we integrated over all requests and actions. The ratio of eight-symbol to one-symbol
+variance for a single planner summand averaged \rv{Sratio} on scheduling
+and \rv{Cratio} on circuits. Masking gives ratio one. These scores lie in
+the decision-logit contrast span because they reuse the same prompt.
+For a full leave-one-out batch of $n$ independent episodes, let $V$ and
+$g$ denote the trace variance and mean of one summand. Its covariance
+trace with another is $\|g\|^2/(n-1)^2$, from the reciprocal baseline
+terms. The batch mean therefore has variance $(V+\|g\|^2/(n-1))/n$
+before Adam.
+
+\paragraph{Giving repeated symbols a use.}
+We integrated the plurality of eight categorical draws from each
+frozen single-symbol policy exactly,
+splitting ties uniformly. Versus a single draw, mean stochastic native
+accuracy changed by \rv{Snativevote} and \rv{Cnativevote} points.
+Raw transfer changed by \rv{Sswapvote} and \rv{Cswapvote} points.
+A more reliable sample of the intended code can still be decoded incorrectly.

@@ -1,0 +1,69 @@
+\begin{center}
+{\LARGE\bfseries Measuring coordination after a partner swap\par}
+\vspace{5pt}
+{\large Small language models trained on one delayed team score\par}
+\end{center}
+\vspace{4pt}
+\begin{abstract}
+A strong team score can hide a code that a replacement interprets
+differently. We introduce Crossplay, an exhaustive test in which two
+small, open-weight word models see complementary clues, exchange a
+message and receive one binary outcome. We replace one role at a time
+with a separately trained checkpoint, including a second model family.
+Among pairings in which \emph{both} native teams solved every request,
+accuracy after replacement was \rv{Smatchraw}\% in scheduling and
+\rv{Cmatchraw}\% in simulated circuit repair. Translating messages
+between the two complete native dictionaries restored 100\%.
+We prove why that recovery is guaranteed. With one example, accuracy
+on meanings omitted from calibration was \rv{Smatchone}\% and \rv{Cmatchone}\%. Neither
+advantage over random compatible dictionaries was clear across seeds.
+Sharing perturbations or rotating partners gave no clear transfer gain.
+Training against a common protocol gave perfect transfer to others
+trained with it, but poor transfer outside that group.
+Most pairs of perfect teams used different codes on familiar requests.
+They leave open how larger models communicate in open-ended tasks.
+\end{abstract}
+
+\section{Coordination versus compatibility}
+Suppose two people solve a scheduling problem by exchanging numbers.
+A replacement can understand the schedule perfectly and still fail
+because one team uses the number for a blocked slot and another uses
+the next number cyclically. The operational question is how often
+independently learned conventions agree without explanation.
+
+Self-play can select incompatible equilibria. Other-Play~\cite{hu}
+improved coordination in Hanabi by exploiting game symmetries.
+Cope and Schoots~\cite{cope} found that channel randomization can
+support communication when strangers have time to establish a protocol.
+Here the receiver must act immediately. Recent work finds strong
+cross-seed play from policies written by coding agents~\cite{chirra},
+yet language agents using minimal scaffolding can struggle even on
+simple coordination problems~\cite{hayler}.
+In two-player Hanabi the GPT-6 Astra coding policy in
+\cite[Table~3]{chirra} scores 19.43 across seeds and 12.09 with
+Will-Hanabi. Supplying conventions raises the latter to 19.98.
+
+Gao et al.~\cite{gao} test newcomers carrying another team's written
+history. ConventionPlay~\cite{sriraman} trains agents to probe partners
+with different abilities to adapt. We remove history and opportunities
+to negotiate. That restriction lets us distinguish a weak replacement
+from a mismatch between two individually successful teams, and change
+only the message to test the explanation.
+
+\begin{figure}[ht]
+\centering\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Target lamp & Sent & Expected symbol & Raw input & Translated input\\
+\midrule
+0 & 1 & 0 & 2 & 0\\
+1 & 0 & 2 & 0 & 1\\
+2 & 2 & 1 & 1 & 2\\
+\bottomrule
+\end{tabular}
+\caption{A selected failure on identity wiring. With their original
+partners, both teams solve all 18 circuit requests. Pairing the gated
+planner (301.0) with the outer-product executor (502.0), both trained
+with role credit, yields 0/18. Rewriting symbols $0,1,2$ as $2,0,1$
+restores 18/18 without changing either agent.}
+\end{figure}

@@ -1,0 +1,60 @@
+\section{Shared noise changes the optimization problem}\label{sec:es}
+Evolution strategies (ES) estimate an update from scores of perturbed teams.
+Write $J(p,e)$ for the expected stochastic score at planner and executor
+weights $p,e\in\mathbb R^d$. Draw independent $z,w\sim\mathcal N(0,I_d)$.
+At the same scale $\sigma$, independent and shared perturbations optimize
+different smoothed objectives,
+\begin{align}
+ J_I(p,e)&=\mathbb E[J(p+\sigma z,e+\sigma w)],\\
+ J_S(p,e)&=\mathbb E[J(p+\sigma z,e+\sigma z)] .
+\end{align}
+Both perturbations have expected squared team norm $2d\sigma^2$.
+Their covariances are $\sigma^2 I_{2d}$ and
+$\sigma^2\left(\begin{smallmatrix}I&I\\I&I\end{smallmatrix}\right)$.
+The latter has rank $d$. In one dimension, if $J(p,e)=pe$, then
+$J_S-J_I=\sigma^2$. Matched marginal scales alone cannot isolate
+an estimator-variance effect.
+
+For $M=16$ directions, let $\Delta_i$ be the mean reward at the
+positive perturbation minus that at its negative. Each side sees the
+same 12 requests or request sequences and the same action uniforms.
+The update estimate before Adam is
+\begin{equation}
+ \widehat g=\frac{1}{2M\sigma}\sum_{i=1}^M\Delta_i(z_i,v_i),\qquad
+ v_i\in\{w_i,z_i\} .
+\end{equation}
+With $v_i=w_i$, Gaussian integration by parts gives
+$\mathbb E\widehat g=\nabla J_I$. With $v_i=z_i$ each block estimates
+$(\nabla_p+\nabla_e)J_S$. A fixed pair receives identical increments
+and preserves its initial weight difference up to rounding. Under
+rotation we undo the pairing before applying the optimizers, whose
+histories can differ. A projection control averages the two independent
+estimates before giving that common update to both roles. It retains
+independent smoothing and restricts the update direction.
+Across the five main ES arms the measured per-role root mean square
+perturbation ranged from \rv{minRMS} to \rv{maxRMS} per coordinate.
+
+\paragraph{Equal reward-call budget.}
+At each step and per pair, ES evaluates $32\times12=384$ terminal
+scores. Terminal policy gradients use 384 draws. Credit methods
+use $128\times3=384$ calls. Shared randomness changes the effective
+sample size. Equal calls do not imply equal compute. All teams use
+Adam ascent. ES uses $\sigma=0.075$ and learning rate 0.026. On seeds
+111 and 112 we compared 0.006, 0.012 and 0.024 by final native score,
+taking the first maximizer. Scheduling selected 0.012 for terminal
+and 0.024 for credit. Circuit repair selected 0.006 for both.
+
+\paragraph{Three interventions with credit.}
+Population training shuffles the three executors at every step.
+Channel randomization applies a fresh, hidden uniform symbol permutation
+per pair and step. In anchor training one learned pair plays normally,
+one planner faces a literal executor, and one executor faces a literal
+planner. Roles cycle through these assignments. The shared rule enters
+only through behavior, with no supervised target. Each intervention
+uses the tuned credit learning rate.
+
+In the randomized arm, averaging over an unobserved uniform permutation
+makes a single received symbol independent of the sender's clue.
+For $K=1$ the expected training score is therefore bounded by the
+executor's solo ceiling. An unpermuted test can still favor a particular
+checkpoint by chance.

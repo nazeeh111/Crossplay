@@ -1,0 +1,229 @@
+\newcommand{\rv}[1]{\csname cp#1\endcsname}
+\expandafter\def\csname cpSnative\endcsname{84.4}
+\expandafter\def\csname cpSnativeCI\endcsname{84.4\,[81.5, 87.2]}
+\expandafter\def\csname cpSraw\endcsname{35.5}
+\expandafter\def\csname cpSrawCI\endcsname{35.5\,[33.0, 37.7]}
+\expandafter\def\csname cpSgap\endcsname{49.0}
+\expandafter\def\csname cpSgapCI\endcsname{49.0\,[45.3, 52.4]}
+\expandafter\def\csname cpStranslated\endcsname{78.7}
+\expandafter\def\csname cpStranslatedCI\endcsname{78.7\,[76.1, 81.2]}
+\expandafter\def\csname cpSweakest\endcsname{0.0}
+\expandafter\def\csname cpSweakestCI\endcsname{0.0\,[0.0, 0.0]}
+\expandafter\def\csname cpSblind\endcsname{34.8}
+\expandafter\def\csname cpSblindCI\endcsname{34.8\,[34.3, 35.3]}
+\expandafter\def\csname cpSreplace_planner\endcsname{35.9}
+\expandafter\def\csname cpSreplace_plannerCI\endcsname{35.9\,[33.6, 38.0]}
+\expandafter\def\csname cpSreplace_executor\endcsname{35.1}
+\expandafter\def\csname cpSreplace_executorCI\endcsname{35.1\,[32.3, 37.7]}
+\expandafter\def\csname cpSplanner_solo\endcsname{50.0}
+\expandafter\def\csname cpSplanner_soloCI\endcsname{50.0\,[50.0, 50.0]}
+\expandafter\def\csname cpSfocal\endcsname{122}
+\expandafter\def\csname cpSpartners\endcsname{43}
+\expandafter\def\csname cpSpaired\endcsname{5,246}
+\expandafter\def\csname cpSdirected\endcsname{10,492}
+\expandafter\def\csname cpSlost\endcsname{8,512}
+\expandafter\def\csname cpSmatchraw\endcsname{37.1}
+\expandafter\def\csname cpSmatchrawCI\endcsname{37.1\,[32.1, 42.1]}
+\expandafter\def\csname cpSmatchtranslated\endcsname{100.0}
+\expandafter\def\csname cpSmatchtranslatedCI\endcsname{100.0\,[100.0, 100.0]}
+\expandafter\def\csname cpSmatchone\endcsname{53.8}
+\expandafter\def\csname cpSmatchoneCI\endcsname{53.8\,[48.8, 58.7]}
+\expandafter\def\csname cpSmatchone_null\endcsname{50.9}
+\expandafter\def\csname cpSmatchone_nullCI\endcsname{50.9\,[50.6, 51.2]}
+\expandafter\def\csname cpSmatchone_excess\endcsname{2.9}
+\expandafter\def\csname cpSmatchone_excessCI\endcsname{2.9\,[$-$2.1, 7.7]}
+\expandafter\def\csname cpSmatchraw_excess\endcsname{2.6}
+\expandafter\def\csname cpSmatchraw_excessCI\endcsname{2.6\,[$-$2.3, 7.5]}
+\expandafter\def\csname cpSmatchuniform\endcsname{34.5}
+\expandafter\def\csname cpSmatchuniformCI\endcsname{34.5\,[34.2, 34.9]}
+\expandafter\def\csname cpSmatchreplace_executor\endcsname{36.9}
+\expandafter\def\csname cpSmatchreplace_executorCI\endcsname{36.9\,[31.9, 41.8]}
+\expandafter\def\csname cpSmatchreplace_planner\endcsname{37.4}
+\expandafter\def\csname cpSmatchreplace_plannerCI\endcsname{37.4\,[32.4, 42.4]}
+\expandafter\def\csname cpSmatchidentical\endcsname{18.9}
+\expandafter\def\csname cpSmatchidenticalCI\endcsname{18.9\,[13.7, 24.0]}
+\expandafter\def\csname cpSidentical\endcsname{990}
+\expandafter\def\csname cpSgated\endcsname{35.3}
+\expandafter\def\csname cpSproduct\endcsname{35.6}
+\expandafter\def\csname cpScredit\endcsname{34.1}
+\expandafter\def\csname cpSind-fixed\endcsname{36.8}
+\expandafter\def\csname cpSanchored\endcsname{42.6}
+\expandafter\def\csname cpSplanner_clue\endcsname{35.1}
+\expandafter\def\csname cpSexecutor_clue\endcsname{37.7}
+\expandafter\def\csname cpSnoanchor\endcsname{35.0}
+\expandafter\def\csname cpSnoanchorCI\endcsname{35.0\,[31.5, 38.8]}
+\expandafter\def\csname cpSnoanchorone\endcsname{$-$0.5\,[$-$4.6, 3.5]}
+\expandafter\def\csname cpSnoanchorn\endcsname{8,428}
+\expandafter\def\csname cpSonlycredit\endcsname{34.1}
+\expandafter\def\csname cpSonlycreditCI\endcsname{34.1\,[27.5, 39.3]}
+\expandafter\def\csname cpSonlycreditone\endcsname{$-$0.4\,[$-$7.4, 5.9]}
+\expandafter\def\csname cpSonlycreditn\endcsname{832}
+\expandafter\def\csname cpSESperfect\endcsname{41}
+\expandafter\def\csname cpSESpartners\endcsname{17}
+\expandafter\def\csname cpSPGpartners\endcsname{26}
+\expandafter\def\csname cpSrotationnative\endcsname{$-$12.5\,[$-$22.6, $-$1.4]}
+\expandafter\def\csname cpSsharednative\endcsname{$-$3.5\,[$-$12.8, 5.6]}
+\expandafter\def\csname cpScredit_vs_terminalnative\endcsname{+1.4\,[$-$4.9, 9.7]}
+\expandafter\def\csname cpSanchoranchored\endcsname{100.0}
+\expandafter\def\csname cpSanchorunanchored\endcsname{38.8}
+\expandafter\def\csname cpScreditanchored\endcsname{33.7}
+\expandafter\def\csname cpScreditunanchored\endcsname{34.1}
+\expandafter\def\csname cpSind-rotatecohort\endcsname{78.5}
+\expandafter\def\csname cpSshared-rotatecohort\endcsname{75.9}
+\expandafter\def\csname cpSpairprobe\endcsname{96}
+\expandafter\def\csname cpSdelta\endcsname{+0.048}
+\expandafter\def\csname cpSabsolute\endcsname{0.173}
+\expandafter\def\csname cpSmean_mc_se\endcsname{0.216}
+\expandafter\def\csname cpSaggregate_mc_se\endcsname{0.024}
+\expandafter\def\csname cpSratio\endcsname{1.75}
+\expandafter\def\csname cpSnativevote\endcsname{+0.84}
+\expandafter\def\csname cpSswapvote\endcsname{0.00}
+\expandafter\def\csname cpCnative\endcsname{76.6}
+\expandafter\def\csname cpCnativeCI\endcsname{76.6\,[75.2, 78.0]}
+\expandafter\def\csname cpCraw\endcsname{33.5}
+\expandafter\def\csname cpCrawCI\endcsname{33.5\,[32.2, 34.4]}
+\expandafter\def\csname cpCgap\endcsname{43.2}
+\expandafter\def\csname cpCgapCI\endcsname{43.2\,[41.4, 45.4]}
+\expandafter\def\csname cpCtranslated\endcsname{74.4}
+\expandafter\def\csname cpCtranslatedCI\endcsname{74.4\,[72.0, 76.5]}
+\expandafter\def\csname cpCweakest\endcsname{0.0}
+\expandafter\def\csname cpCweakestCI\endcsname{0.0\,[0.0, 0.0]}
+\expandafter\def\csname cpCblind\endcsname{33.3}
+\expandafter\def\csname cpCblindCI\endcsname{33.3\,[33.3, 33.3]}
+\expandafter\def\csname cpCreplace_planner\endcsname{33.6}
+\expandafter\def\csname cpCreplace_plannerCI\endcsname{33.6\,[32.3, 34.6]}
+\expandafter\def\csname cpCreplace_executor\endcsname{33.3}
+\expandafter\def\csname cpCreplace_executorCI\endcsname{33.3\,[32.0, 34.4]}
+\expandafter\def\csname cpCplanner_solo\endcsname{33.3}
+\expandafter\def\csname cpCplanner_soloCI\endcsname{33.3\,[33.3, 33.3]}
+\expandafter\def\csname cpCfocal\endcsname{85}
+\expandafter\def\csname cpCpartners\endcsname{27}
+\expandafter\def\csname cpCpaired\endcsname{2,295}
+\expandafter\def\csname cpCdirected\endcsname{4,590}
+\expandafter\def\csname cpClost\endcsname{3,832}
+\expandafter\def\csname cpCmatchraw\endcsname{33.9}
+\expandafter\def\csname cpCmatchrawCI\endcsname{33.9\,[31.4, 36.0]}
+\expandafter\def\csname cpCmatchtranslated\endcsname{100.0}
+\expandafter\def\csname cpCmatchtranslatedCI\endcsname{100.0\,[100.0, 100.0]}
+\expandafter\def\csname cpCmatchone\endcsname{51.4}
+\expandafter\def\csname cpCmatchoneCI\endcsname{51.4\,[48.4, 54.3]}
+\expandafter\def\csname cpCmatchone_null\endcsname{50.0}
+\expandafter\def\csname cpCmatchone_nullCI\endcsname{50.0\,[50.0, 50.0]}
+\expandafter\def\csname cpCmatchone_excess\endcsname{1.4}
+\expandafter\def\csname cpCmatchone_excessCI\endcsname{1.4\,[$-$1.6, 4.3]}
+\expandafter\def\csname cpCmatchraw_excess\endcsname{0.6}
+\expandafter\def\csname cpCmatchraw_excessCI\endcsname{0.6\,[$-$2.0, 2.7]}
+\expandafter\def\csname cpCmatchuniform\endcsname{33.3}
+\expandafter\def\csname cpCmatchuniformCI\endcsname{33.3\,[33.3, 33.3]}
+\expandafter\def\csname cpCmatchreplace_executor\endcsname{33.9}
+\expandafter\def\csname cpCmatchreplace_executorCI\endcsname{33.9\,[31.4, 36.0]}
+\expandafter\def\csname cpCmatchreplace_planner\endcsname{33.9}
+\expandafter\def\csname cpCmatchreplace_plannerCI\endcsname{33.9\,[31.4, 36.0]}
+\expandafter\def\csname cpCmatchidentical\endcsname{16.5}
+\expandafter\def\csname cpCmatchidenticalCI\endcsname{16.5\,[13.4, 19.6]}
+\expandafter\def\csname cpCidentical\endcsname{379}
+\expandafter\def\csname cpCgated\endcsname{33.6}
+\expandafter\def\csname cpCproduct\endcsname{33.3}
+\expandafter\def\csname cpCcredit\endcsname{33.7}
+\expandafter\def\csname cpCind-fixed\endcsname{33.2}
+\expandafter\def\csname cpCanchored\endcsname{39.8}
+\expandafter\def\csname cpCplanner_clue\endcsname{33.3}
+\expandafter\def\csname cpCexecutor_clue\endcsname{33.3}
+\expandafter\def\csname cpCnoanchor\endcsname{35.2}
+\expandafter\def\csname cpCnoanchorCI\endcsname{35.2\,[31.9, 38.6]}
+\expandafter\def\csname cpCnoanchorone\endcsname{+1.7\,[$-$2.1, 5.9]}
+\expandafter\def\csname cpCnoanchorn\endcsname{3,294}
+\expandafter\def\csname cpConlycredit\endcsname{34.6}
+\expandafter\def\csname cpConlycreditCI\endcsname{34.6\,[29.7, 39.4]}
+\expandafter\def\csname cpConlycreditone\endcsname{+1.0\,[$-$4.5, 6.3]}
+\expandafter\def\csname cpConlycreditn\endcsname{1,144}
+\expandafter\def\csname cpCESperfect\endcsname{2}
+\expandafter\def\csname cpCESpartners\endcsname{1}
+\expandafter\def\csname cpCPGpartners\endcsname{26}
+\expandafter\def\csname cpCrotationnative\endcsname{$-$9.0\,[$-$16.8, $-$0.5]}
+\expandafter\def\csname cpCsharednative\endcsname{+2.3\,[$-$3.8, 9.7]}
+\expandafter\def\csname cpCcredit_vs_terminalnative\endcsname{$-$1.2\,[$-$5.3, 3.0]}
+\expandafter\def\csname cpCanchoranchored\endcsname{100.0}
+\expandafter\def\csname cpCanchorunanchored\endcsname{30.3}
+\expandafter\def\csname cpCcreditanchored\endcsname{24.4}
+\expandafter\def\csname cpCcreditunanchored\endcsname{34.6}
+\expandafter\def\csname cpCind-rotatecohort\endcsname{64.3}
+\expandafter\def\csname cpCshared-rotatecohort\endcsname{65.2}
+\expandafter\def\csname cpCpairprobe\endcsname{96}
+\expandafter\def\csname cpCdelta\endcsname{+0.005}
+\expandafter\def\csname cpCabsolute\endcsname{0.150}
+\expandafter\def\csname cpCmean_mc_se\endcsname{0.194}
+\expandafter\def\csname cpCaggregate_mc_se\endcsname{0.021}
+\expandafter\def\csname cpCratio\endcsname{1.35}
+\expandafter\def\csname cpCnativevote\endcsname{+0.81}
+\expandafter\def\csname cpCswapvote\endcsname{$-$0.01}
+\newcommand{\CPMain}{%
+Independent, fixed & 91.7 & 35.2 & 0.0 & 56.5 & 82.6 & 73.4 & 33.6 & 0.0 & 39.8 & 72.3 \\
+Shared, fixed & 88.2 & 34.3 & 0.0 & 53.8 & 76.7 & 74.1 & 32.5 & 0.0 & 41.6 & 73.4 \\
+Independent, rotating & 79.2 & 36.7 & 0.0 & 42.5 & 78.4 & 62.7 & 35.2 & 0.0 & 27.5 & 66.8 \\
+Shared, rotating & 75.7 & 33.9 & 0.0 & 41.8 & 75.4 & 66.7 & 32.4 & 0.0 & 34.3 & 69.8 \\
+Projected, fixed & 82.6 & 33.7 & 0.0 & 49.0 & 75.4 & 67.8 & 33.5 & 0.0 & 34.3 & 68.9 \\
+\midrule
+Terminal PG & 93.1 & 34.6 & 0.0 & 58.5 & 82.3 & 98.4 & 32.9 & 0.0 & 65.5 & 87.5 \\
+Credit PG & 94.4 & 34.1 & 0.0 & 60.3 & 82.4 & 97.2 & 34.6 & 0.0 & 62.6 & 86.9 \\
+Population PG & 95.8 & 35.1 & 0.0 & 60.7 & 86.5 & 90.3 & 36.6 & 0.0 & 53.7 & 79.7 \\
+Randomized channel & 43.8 & 38.2 & 0.0 & 5.5 & 56.5 & 35.9 & 33.0 & 0.0 & 2.9 & 50.2 \\
+Anchor training & 100.0 & 38.8 & 0.0 & 61.3 & 91.2 & 100.0 & 30.3 & 0.0 & 69.7 & 88.9 \\
+\midrule
+Coding agent & 100.0 & 46.5 & 0.0 & 53.5 & 92.1 & 100.0 & 30.3 & 0.0 & 69.7 & 88.9 \\
+Literal protocol & 100.0 & 46.7 & 0.0 & 53.3 & 92.2 & 100.0 & 30.3 & 0.0 & 69.7 & 88.9 \\
+\midrule
+All learned teams & 84.4 & 35.5 & 0.0 & 49.0 & 78.7 & 76.6 & 33.5 & 0.0 & 43.2 & 74.4 \\%
+}
+\newcommand{\CPMaps}{%
+ & 012 & 021 & 102 & 120 & 201 & 210 &  & 012 & 021 & 102 & 120 & 201 & 210 \\
+012 & \codecell{0.180}{100} & \codecell{0.708}{36} & \codecell{0.695}{37} & \codecell{0.984}{2} & \codecell{0.980}{2} & \codecell{0.722}{34} & 012 & \codecell{0.180}{100} & \codecell{0.727}{33} & \codecell{0.727}{33} & \codecell{1.000}{0} & \codecell{1.000}{0} & \codecell{0.727}{33} \\
+021 & \codecell{0.716}{35} & \codecell{0.180}{100} & \codecell{0.988}{2} & \codecell{0.707}{36} & \codecell{0.699}{37} & \codecell{0.991}{1} & 021 & \codecell{0.727}{33} & \codecell{0.180}{100} & \codecell{1.000}{0} & \codecell{0.727}{33} & \codecell{0.727}{33} & \codecell{1.000}{0} \\
+102 & \codecell{0.725}{34} & \codecell{0.993}{1} & \codecell{0.180}{100} & \codecell{0.727}{33} & \codecell{0.727}{33} & \codecell{0.988}{1} & 102 & \codecell{0.727}{33} & \codecell{1.000}{0} & \codecell{0.180}{100} & \codecell{0.727}{33} & \codecell{0.727}{33} & \codecell{1.000}{0} \\
+120 & \codecell{0.986}{2} & \codecell{0.727}{33} & \codecell{0.725}{34} & \codecell{0.180}{100} & \codecell{0.993}{1} & \codecell{0.714}{35} & 120 & \codecell{1.000}{0} & \codecell{0.727}{33} & \codecell{0.727}{33} & \codecell{0.180}{100} & \codecell{1.000}{0} & \codecell{0.727}{33} \\
+201 & \codecell{0.991}{1} & \codecell{0.719}{34} & \codecell{0.721}{34} & \codecell{0.983}{2} & \codecell{0.180}{100} & \codecell{0.718}{34} & 201 & \codecell{1.000}{0} & \codecell{0.727}{33} & \codecell{0.727}{33} & \codecell{1.000}{0} & \codecell{0.180}{100} & \codecell{0.727}{33} \\
+210 & \codecell{0.721}{34} & \codecell{0.979}{3} & \codecell{0.969}{4} & \codecell{0.709}{35} & \codecell{0.710}{35} & \codecell{0.180}{100} & 210 & \codecell{0.727}{33} & \codecell{1.000}{0} & \codecell{1.000}{0} & \codecell{0.727}{33} & \codecell{0.727}{33} & \codecell{0.180}{100} \\%
+}
+\newcommand{\CPEffects}{%
+Sharing & $-$1.8\,[$-$5.8, 1.8] & $-$1.9\,[$-$5.0, 0.6] \\
+Rotation & +0.5\,[$-$3.6, 4.3] & +0.8\,[$-$1.1, 2.7] \\
+Interaction & $-$2.0\,[$-$7.5, 4.3] & $-$1.8\,[$-$6.2, 2.6] \\
+Sharing at fixed pairing & $-$0.8\,[$-$4.4, 2.5] & $-$1.1\,[$-$4.5, 1.7] \\
+Sharing under rotation & $-$2.8\,[$-$8.9, 2.9] & $-$2.8\,[$-$6.7, 1.3] \\
+Projection $-$ independent & $-$1.5\,[$-$6.9, 4.8] & 0.0\,[$-$3.0, 2.4] \\
+Shared $-$ projected & +0.7\,[$-$4.3, 5.6] & $-$1.0\,[$-$2.8, 0.8] \\
+Credit $-$ terminal & $-$0.5\,[$-$3.2, 3.0] & +1.7\,[$-$2.0, 5.8] \\
+Population $-$ credit & +1.0\,[$-$2.5, 4.4] & +2.0\,[$-$3.0, 7.8] \\
+Anchor $-$ credit & +4.6\,[$-$1.4, 10.7] & $-$4.3\,[$-$13.6, 5.2] \\
+Same, anchored panel & +66.3\,[55.2, 77.1] & +75.6\,[64.0, 85.6] \\%
+}
+\newcommand{\CPPartial}{%
+Scheduling & Identical & 1,980 & 100.0 & 100.0 & 50.9 & 100.0 \\
+ & Transposition & 5,350 & 34.7 & 67.4 & 50.9 & 100.0 \\
+ & Three-cycle & 3,162 & 1.9 & 2.0 & 51.0 & 100.0 \\
+\midrule
+Circuit repair & Identical & 758 & 100.0 & 100.0 & 50.0 & 100.0 \\
+ & Transposition & 2,400 & 33.3 & 66.7 & 50.0 & 100.0 \\
+ & Three-cycle & 1,432 & 0.0 & 0.0 & 50.0 & 100.0 \\%
+}
+\newcommand{\CPLength}{%
+Independent ES & $-$8.3 & +0.3 & +5.3 & +0.3 & +0.9 & $-$0.8 & +16.1 & +2.4 \\
+Shared ES & +1.4 & +0.8 & $-$4.6 & +1.9 & $-$2.8 & +1.1 & $-$0.3 & $-$2.6 \\
+Terminal PG & 0.0 & +0.2 & $-$7.2 & $-$1.4 & +0.5 & $-$0.3 & $-$13.9 & $-$0.8 \\
+Credit PG & 0.0 & $-$2.0 & +2.5 & $-$1.5 & $-$3.2 & $-$2.1 & $-$5.5 & $-$0.5 \\
+Masked PG & $-$1.4 & 0.0 & $-$2.5 & $-$2.0 & $-$2.3 & $-$0.3 & $-$0.9 & +0.2 \\%
+}
+\expandafter\def\csname cpminRMS\endcsname{0.074997}
+\expandafter\def\csname cpmaxRMS\endcsname{0.075003}
+\expandafter\def\csname cpterminal_calls\endcsname{49,489,920}
+\expandafter\def\csname cplogical_outputs\endcsname{235,008,000}
+\expandafter\def\csname cpruns\endcsname{358}
+\expandafter\def\csname cpelapsed_s\endcsname{12,039.7}
+\expandafter\def\csname cpcpu_s\endcsname{317.2}
+\expandafter\def\csname cppairs\endcsname{352,064}
+\expandafter\def\csname cppretime\endcsname{14.7}
+\expandafter\def\csname cpevaltime\endcsname{236.2}
+\expandafter\def\csname cpanaltime\endcsname{477.5}
+\expandafter\def\csname cpprobetime\endcsname{214.9}
+\expandafter\def\csname cpsingle\endcsname{8.2}
+\expandafter\def\csname cpreference\endcsname{117.7}

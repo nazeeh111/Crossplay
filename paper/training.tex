@@ -1,0 +1,54 @@
+\section{Training teams of small word models}\label{sec:training}
+The agents are open-weight, fixed-context language models trained locally
+on synthetic sentences. The vocabulary has 54 words, including numbers,
+the six wiring strings and the output words zero, one and two. The planner
+might read \texttt{schedule blocked two}. A receiver with block zero and
+message one reads \texttt{schedule zero one}. Word order and the language
+of the prompts are fixed. These models have no general-purpose text pretraining.
+
+\paragraph{Two architectures.}
+Let $z_0,z_1,z_2\in\mathbb R^8$ be learned embeddings of three context
+words. Set $u=z_1+z_0/8$ and $v=z_2$. The focal family forms the feature
+$h=\tanh(Au)\odot\tanh(Bv)$ with width 24. The other family uses the 64
+entries of $uv^\top$. Both predict the next word from logits
+\begin{equation}
+ \ell=W\frac{6h}{\sqrt{\lVert h\rVert^2+10^{-4}}}+b .
+\end{equation}
+The gated and outer-product families have 2,166 and 3,942 parameters.
+Each base trains for 80 full-batch steps on 928 next-word windows.
+We average the three permitted output rows and biases once to remove
+initial preferences, then add independent normal noise of standard
+deviation 0.055 to all weights for each role and cohort member.
+
+In the first 16 exploratory runs none of 48 native teams achieved
+perfect accuracy. On circuits, 22 of 24 scored $1/3$.
+We therefore suppress common
+preferences over the finite set of possible \emph{local} prompts.
+For each output logit we subtract 0.99 of its mean over sender inputs.
+In the receiver we apply the same operation first over contexts for
+each message, then over messages for each context. This fixed inductive
+bias favors interactions. No layer indexes an output bias by the joint
+context. The networks can still memorize all local histories. We selected
+this design using pilot performance. All main methods start from the
+same gated base. A tied readout at initialization makes the
+numeral names interchangeable. Prior label alignment is therefore
+weak by construction. We train the entire parameter vector. A constrained
+readout leaves unused vocabulary rows with no task gradient.
+
+\paragraph{Training population.}
+A run trains three planners and three executors for 120 steps. Fixed
+pairing matches indices. Rotation advances the cyclic offset at each step,
+so each planner sees every executor 40 times. We define native pairs by
+matching indices, including after rotation. We also score all familiar
+partners in each cohort. Model selection uses no replacement scores.
+
+\paragraph{Policy gradients (PG).}
+Terminal REINFORCE~\cite{williams} uses a leave-one-out reward baseline.
+For agent-level credit we instead give each role $r$ the advantage
+$R-R^{(r)}$. To obtain $R^{(r)}$ we rerun the whole episode using
+independent randomness for role $r$ and the original uniforms for
+the other role. A changed message can change the action. This baseline
+omits the sampled draw of the role it credits, conditional on its local
+history. It costs two extra terminal scores per factual trajectory.
+This sampled construction differs from a learned centralized
+critic~\cite{foerster} and from language-level credit in LangMARL~\cite{yao}.
