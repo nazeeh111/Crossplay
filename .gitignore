@@ -1,0 +1,30 @@
+# Project-local development, private panels and earlier research.
+work/
+private/
+sealed/
+.stackplus-review/
+.venv/
+.cache/
+__pycache__/
+*.pyc
+.DS_Store
+*.tmp
+*.env
+.env.*
+*.key
+*.pem
+*.log
+*.aux
+*.out
+*.synctex.gz
+*.pt
+*.pth
+*.ckpt
+# The prior draft and audit included held-out policies and identifiers.
+/PAPER.md
+/review/
+/SHA256SUMS
+/results/partners/
+/results/partners.json
+
+/results/
