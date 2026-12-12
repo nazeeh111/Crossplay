@@ -5,7 +5,7 @@ Python 3.12, CPU PyTorch and NumPy suffice. Run the commands at the repository r
 ## Install and check
 
 ```sh
-python3.12 -m venv .venv
+python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m unittest discover -v
@@ -32,6 +32,18 @@ python upstream_check.py
 
 The script checks both the Git blob and SHA-256 before running the worker locally. It tests perturb, restore, and update on the first generation and the complete reward history and final weights over all 80 generations. The bound on each absolute error is 0.000001. The CPU adapter supplies a flat parameter to the reference worker, because its generator restarts for every tensor. The candidate population uses the same task and seeds as the local run. See the upstream [trainer](https://github.com/VsonicV/es-at-scale/blob/574a9d134da1ffce2a8bb812019899e5c96b588a/es_at_scale/trainer/es_trainer.py), [z-scores](https://github.com/VsonicV/es-at-scale/blob/574a9d134da1ffce2a8bb812019899e5c96b588a/es_at_scale/utils/reward_shaping.py) and [grader](https://github.com/VsonicV/es-at-scale/blob/574a9d134da1ffce2a8bb812019899e5c96b588a/es_at_scale/reward_function/countdown_grader.py). The run measures implementation parity on constrained synthetic examples. It does not estimate performance on the published Countdown distribution.
 
+## One-command training and replay
+
+With the dependencies installed, run the open study with
+
+```sh
+python reproduce.py --folder work/reproduction
+```
+
+The runner binds the analysis to the study folder before drawing panel seeds. It trains or resumes both bases, the Countdown check, the pilot, tuning and focal teams, then builds an open panel, exports full weights and verifies the matrices. It writes the report under `work/reproduction/open/report/`. Interruptions can be resumed with the same command. The optional upstream worker parity test stays separate.
+
+Use `python reproduce.py --sealed --folder work/reproduction` for the private evaluation. This reuses the focal checkpoints, samples disjoint seeds only once and writes only to `work/reproduction/sealed/` for the panel. To recompute its matrix without training, run `python replay.py --weights --sealed --study work/reproduction`. Keep this directory private. Do not run individual panel-generation commands before using the one-command path in that folder, because that would predate the analysis lock.
+
 ## From pretraining to partner replacement
 
 ```sh
@@ -44,7 +56,7 @@ python analysis.py open
 python probes.py open
 ```
 
-Every command in this section takes `--folder work/study` by default. Use the same fresh folder across commands when testing changes. Training reruns the gates, resumes any matching partial checkpoints and verifies completed freezes. Each model sees one local observation. Each trajectory receives one terminal bit. The credit method buys two additional trajectories per factual one. See the [design](DESIGN.md) for the exact seed blocks, scale and comparisons.
+The individual commands above are available for development in a separate folder. They leave the analysis unlocked. Every command in this section takes `--folder work/study` by default. Use the same fresh folder across commands when testing changes. Training reruns the gates, resumes any matching partial checkpoints and verifies completed freezes. Each model sees one local observation. Each trajectory receives one terminal bit. The credit method buys two additional trajectories per factual one. See the [design](DESIGN.md) for the exact seed blocks, scale and comparisons.
 
 Only the open branch uses the declared replacement seeds. Evaluation exports full FP32 tensors and tables under `work/study/open/report/`, including the 8 task, request-count and length combinations. The weights can be read with `numpy.load(..., allow_pickle=False)`. The `weights` array is indexed by seed, role (planner first), member, and flattened parameter. Each group's ordered seed list appears in `models/manifest.json`. See `lm.shapes` for tensor layout. The same base is used across methods within a family. The last layer's first three columns and biases are averaged before training jitter, then optimized normally.
 

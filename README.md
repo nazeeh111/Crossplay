@@ -27,11 +27,11 @@ Inspect the [messages and actions](artifacts/fixture.json) or read the [rules](b
 The trainer uses CPU PyTorch and initializes from local synthetic next-word pretraining. No external weights are required.
 
 ```sh
-python3.12 -m venv .venv
+python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python campaign.py pilot
 ```
 
 The pilot checks both the fixed conventions and a learned swap with matched perfect self-play. A failed pilot stops the campaign. Runs use three independent weight vectors per role, fixed or rotating partners, and a common budget measured in terminal score calls. Checkpoints under `work/` include optimizer and random-number state. Rerun a command after interruption. Use a fresh directory such as `--folder work/new` after changing the trainer.
 
-[Model](lm.py) · [Trainer](train.py) · [Campaign](campaign.py) · [Swap and translation rules](scoring.py) · [MIT license](LICENSE)
+[Reproduction guide](REPRODUCE.md) · [Study design](DESIGN.md) · [Model](lm.py) · [Trainer](train.py) · [Campaign](campaign.py) · [Swap and translation rules](scoring.py) · [MIT license](LICENSE)

@@ -1,0 +1,645 @@
+{
+  "note": "Pre-campaign screens on seed 110. Scores informed architecture and stopping choices. The last four rerun selected configurations to check the cleaned trainer. Excluded from the evaluation panel.",
+  "runs": [
+    {
+      "task": "circuit",
+      "method": "credit",
+      "model": "attention",
+      "seed": 110,
+      "steps": 150,
+      "seconds": 16.48565974998928,
+      "calls": 172800,
+      "outputs": 345600,
+      "native": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "treatment": "Uncentered projected product or final-query attention"
+    },
+    {
+      "task": "circuit",
+      "method": "ind-fixed",
+      "model": "attention",
+      "seed": 110,
+      "steps": 150,
+      "seconds": 27.56060866599728,
+      "calls": 172800,
+      "outputs": 345600,
+      "native": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "treatment": "Uncentered projected product or final-query attention"
+    },
+    {
+      "task": "circuit",
+      "method": "shared-fixed",
+      "model": "attention",
+      "seed": 110,
+      "steps": 150,
+      "seconds": 29.289887749997433,
+      "calls": 172800,
+      "outputs": 345600,
+      "native": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "treatment": "Uncentered projected product or final-query attention"
+    },
+    {
+      "task": "circuit",
+      "method": "terminal",
+      "model": "attention",
+      "seed": 110,
+      "steps": 150,
+      "seconds": 10.211394375000964,
+      "calls": 172800,
+      "outputs": 345600,
+      "native": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "treatment": "Uncentered projected product or final-query attention"
+    },
+    {
+      "task": "circuit",
+      "method": "credit",
+      "model": "tensor",
+      "seed": 110,
+      "steps": 150,
+      "seconds": 5.916331583997817,
+      "calls": 172800,
+      "outputs": 345600,
+      "native": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.6666666666666666
+      ],
+      "treatment": "Uncentered projected product or final-query attention"
+    },
+    {
+      "task": "circuit",
+      "method": "ind-fixed",
+      "model": "tensor",
+      "seed": 110,
+      "steps": 150,
+      "seconds": 18.9998999169984,
+      "calls": 172800,
+      "outputs": 345600,
+      "native": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "treatment": "Uncentered projected product or final-query attention"
+    },
+    {
+      "task": "circuit",
+      "method": "shared-fixed",
+      "model": "tensor",
+      "seed": 110,
+      "steps": 150,
+      "seconds": 27.690188041997317,
+      "calls": 172800,
+      "outputs": 345600,
+      "native": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "treatment": "Uncentered projected product or final-query attention"
+    },
+    {
+      "task": "circuit",
+      "method": "terminal",
+      "model": "tensor",
+      "seed": 110,
+      "steps": 150,
+      "seconds": 9.082211458000529,
+      "calls": 172800,
+      "outputs": 345600,
+      "native": [
+        0.5555555555555556,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "treatment": "Uncentered projected product or final-query attention"
+    },
+    {
+      "task": "schedule",
+      "method": "credit",
+      "model": "attention",
+      "seed": 110,
+      "steps": 150,
+      "seconds": 10.09132325000246,
+      "calls": 172800,
+      "outputs": 345600,
+      "native": [
+        0.8333333333333334,
+        0.8333333333333334,
+        0.5
+      ],
+      "treatment": "Uncentered projected product or final-query attention"
+    },
+    {
+      "task": "schedule",
+      "method": "ind-fixed",
+      "model": "attention",
+      "seed": 110,
+      "steps": 150,
+      "seconds": 25.744792915997095,
+      "calls": 172800,
+      "outputs": 345600,
+      "native": [
+        0.5,
+        0.3333333333333333,
+        0.5
+      ],
+      "treatment": "Uncentered projected product or final-query attention"
+    },
+    {
+      "task": "schedule",
+      "method": "shared-fixed",
+      "model": "attention",
+      "seed": 110,
+      "steps": 150,
+      "seconds": 26.821017249996657,
+      "calls": 172800,
+      "outputs": 345600,
+      "native": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "treatment": "Uncentered projected product or final-query attention"
+    },
+    {
+      "task": "schedule",
+      "method": "terminal",
+      "model": "attention",
+      "seed": 110,
+      "steps": 150,
+      "seconds": 11.948259583004983,
+      "calls": 172800,
+      "outputs": 345600,
+      "native": [
+        0.5,
+        0.5,
+        0.8333333333333334
+      ],
+      "treatment": "Uncentered projected product or final-query attention"
+    },
+    {
+      "task": "schedule",
+      "method": "credit",
+      "model": "tensor",
+      "seed": 110,
+      "steps": 150,
+      "seconds": 19.044868165998196,
+      "calls": 172800,
+      "outputs": 345600,
+      "native": [
+        0.8333333333333334,
+        0.6666666666666666,
+        0.6666666666666666
+      ],
+      "treatment": "Uncentered projected product or final-query attention"
+    },
+    {
+      "task": "schedule",
+      "method": "ind-fixed",
+      "model": "tensor",
+      "seed": 110,
+      "steps": 150,
+      "seconds": 28.59919141700084,
+      "calls": 172800,
+      "outputs": 345600,
+      "native": [
+        0.5,
+        0.5,
+        0.8333333333333334
+      ],
+      "treatment": "Uncentered projected product or final-query attention"
+    },
+    {
+      "task": "schedule",
+      "method": "shared-fixed",
+      "model": "tensor",
+      "seed": 110,
+      "steps": 150,
+      "seconds": 29.34597650000069,
+      "calls": 172800,
+      "outputs": 345600,
+      "native": [
+        0.5,
+        0.6666666666666666,
+        0.5
+      ],
+      "treatment": "Uncentered projected product or final-query attention"
+    },
+    {
+      "task": "schedule",
+      "method": "terminal",
+      "model": "tensor",
+      "seed": 110,
+      "steps": 150,
+      "seconds": 6.565728083005524,
+      "calls": 172800,
+      "outputs": 345600,
+      "native": [
+        0.6666666666666666,
+        0.5,
+        0.5
+      ],
+      "treatment": "Uncentered projected product or final-query attention"
+    },
+    {
+      "task": "circuit",
+      "method": "credit",
+      "model": "gated",
+      "seed": 110,
+      "steps": 150,
+      "seconds": 12.805430957989302,
+      "calls": 172800,
+      "outputs": 345600,
+      "native": [
+        0.3333333333333333,
+        0.6666666666666666,
+        0.6666666666666666
+      ],
+      "treatment": "Neutral readout with normalized multiplicative features"
+    },
+    {
+      "task": "circuit",
+      "method": "ind-fixed",
+      "model": "gated",
+      "seed": 110,
+      "steps": 150,
+      "seconds": 25.129848500000662,
+      "calls": 172800,
+      "outputs": 345600,
+      "native": [
+        0.3888888888888889,
+        0.3333333333333333,
+        0.5
+      ],
+      "treatment": "Neutral readout with normalized multiplicative features"
+    },
+    {
+      "task": "circuit",
+      "method": "shared-fixed",
+      "model": "gated",
+      "seed": 110,
+      "steps": 150,
+      "seconds": 26.233745542005636,
+      "calls": 172800,
+      "outputs": 345600,
+      "native": [
+        0.5555555555555556,
+        0.4444444444444444,
+        0.6111111111111112
+      ],
+      "treatment": "Neutral readout with normalized multiplicative features"
+    },
+    {
+      "task": "circuit",
+      "method": "credit",
+      "model": "product",
+      "seed": 110,
+      "steps": 150,
+      "seconds": 9.768244708997372,
+      "calls": 172800,
+      "outputs": 345600,
+      "native": [
+        0.6666666666666666,
+        0.6111111111111112,
+        0.4444444444444444
+      ],
+      "treatment": "Neutral readout with normalized multiplicative features"
+    },
+    {
+      "task": "circuit",
+      "method": "ind-fixed",
+      "model": "product",
+      "seed": 110,
+      "steps": 150,
+      "seconds": 23.45038958299847,
+      "calls": 172800,
+      "outputs": 345600,
+      "native": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.5555555555555556
+      ],
+      "treatment": "Neutral readout with normalized multiplicative features"
+    },
+    {
+      "task": "circuit",
+      "method": "shared-fixed",
+      "model": "product",
+      "seed": 110,
+      "steps": 150,
+      "seconds": 30.434710124995036,
+      "calls": 172800,
+      "outputs": 345600,
+      "native": [
+        0.4444444444444444,
+        0.3888888888888889,
+        0.4444444444444444
+      ],
+      "treatment": "Neutral readout with normalized multiplicative features"
+    },
+    {
+      "task": "schedule",
+      "method": "credit",
+      "model": "gated",
+      "seed": 110,
+      "steps": 150,
+      "seconds": 10.50138358300319,
+      "calls": 172800,
+      "outputs": 345600,
+      "native": [
+        0.8333333333333334,
+        0.6666666666666666,
+        0.8333333333333334
+      ],
+      "treatment": "Neutral readout with normalized multiplicative features"
+    },
+    {
+      "task": "schedule",
+      "method": "ind-fixed",
+      "model": "gated",
+      "seed": 110,
+      "steps": 150,
+      "seconds": 23.818312874995172,
+      "calls": 172800,
+      "outputs": 345600,
+      "native": [
+        0.8333333333333334,
+        1.0,
+        0.8333333333333334
+      ],
+      "treatment": "Neutral readout with normalized multiplicative features"
+    },
+    {
+      "task": "schedule",
+      "method": "shared-fixed",
+      "model": "gated",
+      "seed": 110,
+      "steps": 150,
+      "seconds": 23.59893429100339,
+      "calls": 172800,
+      "outputs": 345600,
+      "native": [
+        0.6666666666666666,
+        1.0,
+        1.0
+      ],
+      "treatment": "Neutral readout with normalized multiplicative features"
+    },
+    {
+      "task": "schedule",
+      "method": "credit",
+      "model": "product",
+      "seed": 110,
+      "steps": 150,
+      "seconds": 11.633194374997402,
+      "calls": 172800,
+      "outputs": 345600,
+      "native": [
+        0.8333333333333334,
+        0.8333333333333334,
+        0.8333333333333334
+      ],
+      "treatment": "Neutral readout with normalized multiplicative features"
+    },
+    {
+      "task": "schedule",
+      "method": "ind-fixed",
+      "model": "product",
+      "seed": 110,
+      "steps": 150,
+      "seconds": 29.460888958987198,
+      "calls": 172800,
+      "outputs": 345600,
+      "native": [
+        0.8333333333333334,
+        0.8333333333333334,
+        0.8333333333333334
+      ],
+      "treatment": "Neutral readout with normalized multiplicative features"
+    },
+    {
+      "task": "schedule",
+      "method": "shared-fixed",
+      "model": "product",
+      "seed": 110,
+      "steps": 150,
+      "seconds": 34.343276415995206,
+      "calls": 172800,
+      "outputs": 345600,
+      "native": [
+        0.8333333333333334,
+        0.5,
+        0.6666666666666666
+      ],
+      "treatment": "Neutral readout with normalized multiplicative features"
+    },
+    {
+      "task": "circuit",
+      "method": "credit",
+      "model": "gated",
+      "seed": 110,
+      "steps": 120,
+      "seconds": 8.538400541990995,
+      "calls": 138240,
+      "outputs": 276480,
+      "native": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "treatment": "Same neutral readout with marginal centering"
+    },
+    {
+      "task": "circuit",
+      "method": "ind-fixed",
+      "model": "gated",
+      "seed": 110,
+      "steps": 120,
+      "seconds": 23.77508754200244,
+      "calls": 138240,
+      "outputs": 276480,
+      "native": [
+        0.6666666666666666,
+        0.5555555555555556,
+        0.5555555555555556
+      ],
+      "treatment": "Same neutral readout with marginal centering"
+    },
+    {
+      "task": "circuit",
+      "method": "credit",
+      "model": "product",
+      "seed": 110,
+      "steps": 120,
+      "seconds": 9.04572024999652,
+      "calls": 138240,
+      "outputs": 276480,
+      "native": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "treatment": "Same neutral readout with marginal centering"
+    },
+    {
+      "task": "circuit",
+      "method": "ind-fixed",
+      "model": "product",
+      "seed": 110,
+      "steps": 120,
+      "seconds": 26.05465966599877,
+      "calls": 138240,
+      "outputs": 276480,
+      "native": [
+        0.5555555555555556,
+        0.8888888888888888,
+        0.8333333333333334
+      ],
+      "treatment": "Same neutral readout with marginal centering"
+    },
+    {
+      "task": "schedule",
+      "method": "credit",
+      "model": "gated",
+      "seed": 110,
+      "steps": 120,
+      "seconds": 12.218877292005345,
+      "calls": 138240,
+      "outputs": 276480,
+      "native": [
+        0.8333333333333334,
+        1.0,
+        1.0
+      ],
+      "treatment": "Same neutral readout with marginal centering"
+    },
+    {
+      "task": "schedule",
+      "method": "ind-fixed",
+      "model": "gated",
+      "seed": 110,
+      "steps": 120,
+      "seconds": 16.932770500003244,
+      "calls": 138240,
+      "outputs": 276480,
+      "native": [
+        1.0,
+        1.0,
+        0.8333333333333334
+      ],
+      "treatment": "Same neutral readout with marginal centering"
+    },
+    {
+      "task": "schedule",
+      "method": "credit",
+      "model": "product",
+      "seed": 110,
+      "steps": 120,
+      "seconds": 9.997155959004886,
+      "calls": 138240,
+      "outputs": 276480,
+      "native": [
+        1.0,
+        0.8333333333333334,
+        0.8333333333333334
+      ],
+      "treatment": "Same neutral readout with marginal centering"
+    },
+    {
+      "task": "schedule",
+      "method": "ind-fixed",
+      "model": "product",
+      "seed": 110,
+      "steps": 120,
+      "seconds": 27.01754987500317,
+      "calls": 138240,
+      "outputs": 276480,
+      "native": [
+        0.6666666666666666,
+        0.8333333333333334,
+        1.0
+      ],
+      "treatment": "Same neutral readout with marginal centering"
+    },
+    {
+      "task": "circuit",
+      "method": "credit",
+      "model": "gated",
+      "seed": 110,
+      "steps": 120,
+      "seconds": 7.15818145799858,
+      "calls": 138240,
+      "outputs": 276480,
+      "native": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "treatment": "Final implementation preflight with marginal centering"
+    },
+    {
+      "task": "circuit",
+      "method": "credit",
+      "model": "product",
+      "seed": 110,
+      "steps": 120,
+      "seconds": 9.891196915996261,
+      "calls": 138240,
+      "outputs": 276480,
+      "native": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "treatment": "Final implementation preflight with marginal centering"
+    },
+    {
+      "task": "schedule",
+      "method": "credit",
+      "model": "gated",
+      "seed": 110,
+      "steps": 120,
+      "seconds": 11.585100124997552,
+      "calls": 138240,
+      "outputs": 276480,
+      "native": [
+        0.8333333333333334,
+        1.0,
+        1.0
+      ],
+      "treatment": "Final implementation preflight with marginal centering"
+    },
+    {
+      "task": "schedule",
+      "method": "credit",
+      "model": "product",
+      "seed": 110,
+      "steps": 120,
+      "seconds": 6.414282999990974,
+      "calls": 138240,
+      "outputs": 276480,
+      "native": [
+        1.0,
+        0.8333333333333334,
+        0.8333333333333334
+      ],
+      "treatment": "Final implementation preflight with marginal centering"
+    }
+  ]
+}
