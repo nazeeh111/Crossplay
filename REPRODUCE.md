@@ -32,6 +32,16 @@ python upstream_check.py
 
 The script checks both the Git blob and SHA-256 before running the worker locally. It tests perturb, restore, and update on the first generation and the complete reward history and final weights over all 80 generations. The bound on each absolute error is 0.000001. The CPU adapter supplies a flat parameter to the reference worker, because its generator restarts for every tensor. The candidate population uses the same task and seeds as the local run. See the upstream [trainer](https://github.com/VsonicV/es-at-scale/blob/574a9d134da1ffce2a8bb812019899e5c96b588a/es_at_scale/trainer/es_trainer.py), [z-scores](https://github.com/VsonicV/es-at-scale/blob/574a9d134da1ffce2a8bb812019899e5c96b588a/es_at_scale/utils/reward_shaping.py) and [grader](https://github.com/VsonicV/es-at-scale/blob/574a9d134da1ffce2a8bb812019899e5c96b588a/es_at_scale/reward_function/countdown_grader.py). The run measures implementation parity on constrained synthetic examples. It does not estimate performance on the published Countdown distribution.
 
+## Rebuild five checkpoints
+
+A bounded check fits both bases, passes the scripted and learned gates, then retrains the first focal seed for five conditions. It compares all weight coordinates with [the focal tensor commitment](focal.json). It also retrains the small Countdown model. The [independent clone receipt](verification/training.json) records the tested source, package versions, hashes and verification costs. The script defaults to a new, ignored work folder and can reuse saved intermediate states.
+
+```sh
+python retrain.py
+```
+
+The sample covers independent fixed ES, shared rotating ES, terminal PG with two requests and eight symbols, credit PG, and anchored training. It costs 967,680 terminal calls including the two pilot runs plus 103,680 candidate arithmetic prompts. A tensor mismatch on a different platform can reflect numerical drift. The matrix replay separately checks the released policies without retraining.
+
 ## One-command training and replay
 
 With the dependencies installed, run the open study with

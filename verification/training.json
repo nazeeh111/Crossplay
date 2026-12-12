@@ -1,0 +1,50 @@
+{
+  "retrained": [
+    {
+      "name": "schedule-gated-ind-fixed-301-k1l1",
+      "exact": true,
+      "sha256": "8b44937c33be14ad4c8af4e2aa965400372a55971ce06ce14b192cad0272ad9f",
+      "seconds": 20.9061234589999,
+      "cpu": 0.9953080000000005
+    },
+    {
+      "name": "circuit-gated-shared-rotate-301-k1l1",
+      "exact": true,
+      "sha256": "28e63cfd3a2979d1cd4f666ca2cd307f6d3e7b3297e7bed237f7b82a42b03b1e",
+      "seconds": 25.792157707999877,
+      "cpu": 1.0652530000000002
+    },
+    {
+      "name": "schedule-gated-terminal-301-k2l8",
+      "exact": true,
+      "sha256": "4344b7844a0c8cb9bbe5b7622b29d29c8376414210183a65f375cd8acf6d6fdd",
+      "seconds": 15.528770082999927,
+      "cpu": 0.5804179999999999
+    },
+    {
+      "name": "circuit-gated-credit-301-k1l1",
+      "exact": true,
+      "sha256": "2f36dc4f77ce43a16db6cc1a52c9c84d3f7b6d8f828758ce7915d18ed48b9a2a",
+      "seconds": 11.483101834000081,
+      "cpu": 0.4199870000000008
+    },
+    {
+      "name": "schedule-gated-anchor-301-k1l1",
+      "exact": true,
+      "sha256": "350bd50181eab15b1805d352a06d866536c51f9083913aad92260edb7c831a11",
+      "seconds": 12.82196325000018,
+      "cpu": 0.4626519999999994
+    }
+  ],
+  "countdown_exact": true,
+  "calls": 967680,
+  "candidate_prompts": 103680,
+  "checked_commit": "32b09b89a4ef784a6b322f7ce87c0d66d8705bbd",
+  "environment": {
+    "python": "3.12.13",
+    "torch": "2.6.0",
+    "numpy": "2.3.5",
+    "machine": "arm64",
+    "device": "CPU"
+  }
+}
