@@ -1,0 +1,339 @@
+{
+  "filler": [
+    {
+      "fillers": 0,
+      "baseline": 0.0,
+      "credit": 0,
+      "overlap": 0,
+      "mean": 0.25,
+      "variance": 0.0625,
+      "ratio": 1.0
+    },
+    {
+      "fillers": 0,
+      "baseline": 0.0,
+      "credit": 0,
+      "overlap": 1,
+      "mean": 0.25,
+      "variance": 0.0625,
+      "ratio": 1.0
+    },
+    {
+      "fillers": 0,
+      "baseline": 0.0,
+      "credit": 1,
+      "overlap": 0,
+      "mean": 0.25,
+      "variance": 0.0625,
+      "ratio": 1.0
+    },
+    {
+      "fillers": 0,
+      "baseline": 0.0,
+      "credit": 1,
+      "overlap": 1,
+      "mean": 0.25,
+      "variance": 0.0625,
+      "ratio": 1.0
+    },
+    {
+      "fillers": 0,
+      "baseline": 0.5,
+      "credit": 0,
+      "overlap": 0,
+      "mean": 0.25,
+      "variance": 0.0,
+      "ratio": null
+    },
+    {
+      "fillers": 0,
+      "baseline": 0.5,
+      "credit": 0,
+      "overlap": 1,
+      "mean": 0.25,
+      "variance": 0.0,
+      "ratio": null
+    },
+    {
+      "fillers": 0,
+      "baseline": 0.5,
+      "credit": 1,
+      "overlap": 0,
+      "mean": 0.25,
+      "variance": 0.0,
+      "ratio": null
+    },
+    {
+      "fillers": 0,
+      "baseline": 0.5,
+      "credit": 1,
+      "overlap": 1,
+      "mean": 0.25,
+      "variance": 0.0,
+      "ratio": null
+    },
+    {
+      "fillers": 1,
+      "baseline": 0.0,
+      "credit": 0,
+      "overlap": 0,
+      "mean": 0.25,
+      "variance": 0.0625,
+      "ratio": 1.0
+    },
+    {
+      "fillers": 1,
+      "baseline": 0.0,
+      "credit": 0,
+      "overlap": 1,
+      "mean": 0.25,
+      "variance": 0.0625,
+      "ratio": 1.0
+    },
+    {
+      "fillers": 1,
+      "baseline": 0.0,
+      "credit": 1,
+      "overlap": 0,
+      "mean": 0.25,
+      "variance": 0.0625,
+      "ratio": 1.0
+    },
+    {
+      "fillers": 1,
+      "baseline": 0.0,
+      "credit": 1,
+      "overlap": 1,
+      "mean": 0.25,
+      "variance": 0.1875,
+      "ratio": 3.0
+    },
+    {
+      "fillers": 1,
+      "baseline": 0.5,
+      "credit": 0,
+      "overlap": 0,
+      "mean": 0.25,
+      "variance": 0.0,
+      "ratio": null
+    },
+    {
+      "fillers": 1,
+      "baseline": 0.5,
+      "credit": 0,
+      "overlap": 1,
+      "mean": 0.25,
+      "variance": 0.0,
+      "ratio": null
+    },
+    {
+      "fillers": 1,
+      "baseline": 0.5,
+      "credit": 1,
+      "overlap": 0,
+      "mean": 0.25,
+      "variance": 0.0,
+      "ratio": null
+    },
+    {
+      "fillers": 1,
+      "baseline": 0.5,
+      "credit": 1,
+      "overlap": 1,
+      "mean": 0.25,
+      "variance": 0.0625,
+      "ratio": null
+    },
+    {
+      "fillers": 3,
+      "baseline": 0.0,
+      "credit": 0,
+      "overlap": 0,
+      "mean": 0.25,
+      "variance": 0.0625,
+      "ratio": 1.0
+    },
+    {
+      "fillers": 3,
+      "baseline": 0.0,
+      "credit": 0,
+      "overlap": 1,
+      "mean": 0.25,
+      "variance": 0.0625,
+      "ratio": 1.0
+    },
+    {
+      "fillers": 3,
+      "baseline": 0.0,
+      "credit": 1,
+      "overlap": 0,
+      "mean": 0.25,
+      "variance": 0.0625,
+      "ratio": 1.0
+    },
+    {
+      "fillers": 3,
+      "baseline": 0.0,
+      "credit": 1,
+      "overlap": 1,
+      "mean": 0.25,
+      "variance": 0.4375,
+      "ratio": 7.0
+    },
+    {
+      "fillers": 3,
+      "baseline": 0.5,
+      "credit": 0,
+      "overlap": 0,
+      "mean": 0.25,
+      "variance": 0.0,
+      "ratio": null
+    },
+    {
+      "fillers": 3,
+      "baseline": 0.5,
+      "credit": 0,
+      "overlap": 1,
+      "mean": 0.25,
+      "variance": 0.0,
+      "ratio": null
+    },
+    {
+      "fillers": 3,
+      "baseline": 0.5,
+      "credit": 1,
+      "overlap": 0,
+      "mean": 0.25,
+      "variance": 0.0,
+      "ratio": null
+    },
+    {
+      "fillers": 3,
+      "baseline": 0.5,
+      "credit": 1,
+      "overlap": 1,
+      "mean": 0.25,
+      "variance": 0.1875,
+      "ratio": null
+    },
+    {
+      "fillers": 7,
+      "baseline": 0.0,
+      "credit": 0,
+      "overlap": 0,
+      "mean": 0.25,
+      "variance": 0.0625,
+      "ratio": 1.0
+    },
+    {
+      "fillers": 7,
+      "baseline": 0.0,
+      "credit": 0,
+      "overlap": 1,
+      "mean": 0.25,
+      "variance": 0.0625,
+      "ratio": 1.0
+    },
+    {
+      "fillers": 7,
+      "baseline": 0.0,
+      "credit": 1,
+      "overlap": 0,
+      "mean": 0.25,
+      "variance": 0.0625,
+      "ratio": 1.0
+    },
+    {
+      "fillers": 7,
+      "baseline": 0.0,
+      "credit": 1,
+      "overlap": 1,
+      "mean": 0.25,
+      "variance": 0.9375,
+      "ratio": 15.0
+    },
+    {
+      "fillers": 7,
+      "baseline": 0.5,
+      "credit": 0,
+      "overlap": 0,
+      "mean": 0.25,
+      "variance": 0.0,
+      "ratio": null
+    },
+    {
+      "fillers": 7,
+      "baseline": 0.5,
+      "credit": 0,
+      "overlap": 1,
+      "mean": 0.25,
+      "variance": 0.0,
+      "ratio": null
+    },
+    {
+      "fillers": 7,
+      "baseline": 0.5,
+      "credit": 1,
+      "overlap": 0,
+      "mean": 0.25,
+      "variance": 0.0,
+      "ratio": null
+    },
+    {
+      "fillers": 7,
+      "baseline": 0.5,
+      "credit": 1,
+      "overlap": 1,
+      "mean": 0.25,
+      "variance": 0.4375,
+      "ratio": null
+    }
+  ],
+  "interacting_baselines": {
+    "diagonal": 0.25,
+    "actual": 0.375,
+    "covariance": 0.0625,
+    "terms": [
+      [
+        0.25,
+        -0.0,
+        -0.0
+      ],
+      [
+        0.25,
+        0.5,
+        0.0
+      ],
+      [
+        0.25,
+        0.0,
+        0.5
+      ],
+      [
+        0.25,
+        -0.5,
+        -0.5
+      ],
+      [
+        0.25,
+        -0.5,
+        -0.5
+      ],
+      [
+        0.25,
+        -0.0,
+        0.5
+      ],
+      [
+        0.25,
+        0.5,
+        -0.0
+      ],
+      [
+        0.25,
+        0.0,
+        0.0
+      ]
+    ]
+  }
+}
