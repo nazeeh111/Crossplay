@@ -25,4 +25,18 @@ function scorePair(tbl,members,k,i,j){
 function fold(checksum,r) {
   return Math.imul(checksum ^ (r[3]*128+r[4]*6+r[2]),16777619)>>>0;
 }
-if(typeof module!=="undefined")module.exports={scorePair,fold,codes};
+
+// Each row uses only the one observed correspondence. Neither the completion
+// nor its tie rule can query the actions used to score the unseen meanings.
+function oneExample(tbl,source,target) {
+  const [p]=tbl.teams[source], [q,e]=tbl.teams[target];
+  const changed = c => c.filter((v,i)=>i!==v).length;
+  return [0,1,2].map(h=>{
+    const compatible=codes.filter(c=>c[p[h]]===q[h]).sort((a,b)=>changed(a)-changed(b));
+    const hidden=tbl.rows.filter(([x])=>x!==h);
+    const rates=compatible.map(c=>hidden.filter(([x,y,ans])=>e[3*y+c[p[x]]]===ans).length/hidden.length);
+    return {label:h,sent:p[h],wanted:q[h],preferred:compatible[0],other:compatible[1],
+            one:rates[0],alternative:rates[1],uniform:(rates[0]+rates[1])/2};
+  });
+}
+if(typeof module!=="undefined")module.exports={scorePair,fold,codes,oneExample};

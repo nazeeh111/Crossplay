@@ -1,0 +1,617 @@
+{
+  "panel": "open",
+  "seeds": [
+    501,
+    502,
+    503,
+    504,
+    505
+  ],
+  "seals": [
+    "0beabe0bf60d8c040e00c5cc63086c35439e84ae633349a5b1645c87131bfd13",
+    "44e2f7ce926b23d95d4874a449a1f90b0a887a58953ec3e0f588c6f3dce9a031"
+  ],
+  "design": {
+    "pilot": 110,
+    "tuning": [
+      111,
+      112
+    ],
+    "seeds": [
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308
+    ],
+    "steps": 120,
+    "arms": [
+      "ind-fixed",
+      "shared-fixed",
+      "ind-rotate",
+      "shared-rotate",
+      "project-fixed",
+      "terminal",
+      "credit",
+      "population",
+      "randomize",
+      "anchor"
+    ],
+    "panel_methods": [
+      "credit",
+      "ind-fixed",
+      "anchor"
+    ],
+    "panel_families": [
+      "gated",
+      "product"
+    ],
+    "open_seeds": [
+      501,
+      502,
+      503,
+      504,
+      505
+    ],
+    "cells": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        8
+      ]
+    ],
+    "grid": [
+      "ind-fixed",
+      "shared-fixed",
+      "credit",
+      "terminal"
+    ],
+    "score_calls_per_run": 138240
+  },
+  "groups": {
+    "circuit-k1l1-main-gated-anchor": [
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308
+    ],
+    "circuit-k1l1-main-gated-credit": [
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308
+    ],
+    "circuit-k1l1-main-gated-ind-fixed": [
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308
+    ],
+    "circuit-k1l1-main-gated-ind-rotate": [
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308
+    ],
+    "circuit-k1l1-main-gated-population": [
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308
+    ],
+    "circuit-k1l1-main-gated-project-fixed": [
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308
+    ],
+    "circuit-k1l1-main-gated-randomize": [
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308
+    ],
+    "circuit-k1l1-main-gated-shared-fixed": [
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308
+    ],
+    "circuit-k1l1-main-gated-shared-rotate": [
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308
+    ],
+    "circuit-k1l1-main-gated-terminal": [
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308
+    ],
+    "circuit-k1l1-panel-gated-anchor": [
+      501,
+      502,
+      503,
+      504,
+      505
+    ],
+    "circuit-k1l1-panel-gated-credit": [
+      501,
+      502,
+      503,
+      504,
+      505
+    ],
+    "circuit-k1l1-panel-gated-ind-fixed": [
+      501,
+      502,
+      503,
+      504,
+      505
+    ],
+    "circuit-k1l1-panel-product-anchor": [
+      501,
+      502,
+      503,
+      504,
+      505
+    ],
+    "circuit-k1l1-panel-product-credit": [
+      501,
+      502,
+      503,
+      504,
+      505
+    ],
+    "circuit-k1l1-panel-product-ind-fixed": [
+      501,
+      502,
+      503,
+      504,
+      505
+    ],
+    "circuit-k1l8-main-gated-credit": [
+      301,
+      302,
+      303,
+      304
+    ],
+    "circuit-k1l8-main-gated-ind-fixed": [
+      301,
+      302,
+      303,
+      304
+    ],
+    "circuit-k1l8-main-gated-masked": [
+      301,
+      302,
+      303,
+      304
+    ],
+    "circuit-k1l8-main-gated-shared-fixed": [
+      301,
+      302,
+      303,
+      304
+    ],
+    "circuit-k1l8-main-gated-terminal": [
+      301,
+      302,
+      303,
+      304
+    ],
+    "circuit-k2l1-main-gated-credit": [
+      301,
+      302,
+      303,
+      304
+    ],
+    "circuit-k2l1-main-gated-ind-fixed": [
+      301,
+      302,
+      303,
+      304
+    ],
+    "circuit-k2l1-main-gated-shared-fixed": [
+      301,
+      302,
+      303,
+      304
+    ],
+    "circuit-k2l1-main-gated-terminal": [
+      301,
+      302,
+      303,
+      304
+    ],
+    "circuit-k2l8-main-gated-credit": [
+      301,
+      302,
+      303,
+      304
+    ],
+    "circuit-k2l8-main-gated-ind-fixed": [
+      301,
+      302,
+      303,
+      304
+    ],
+    "circuit-k2l8-main-gated-masked": [
+      301,
+      302,
+      303,
+      304
+    ],
+    "circuit-k2l8-main-gated-shared-fixed": [
+      301,
+      302,
+      303,
+      304
+    ],
+    "circuit-k2l8-main-gated-terminal": [
+      301,
+      302,
+      303,
+      304
+    ],
+    "schedule-k1l1-main-gated-anchor": [
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308
+    ],
+    "schedule-k1l1-main-gated-credit": [
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308
+    ],
+    "schedule-k1l1-main-gated-ind-fixed": [
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308
+    ],
+    "schedule-k1l1-main-gated-ind-rotate": [
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308
+    ],
+    "schedule-k1l1-main-gated-population": [
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308
+    ],
+    "schedule-k1l1-main-gated-project-fixed": [
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308
+    ],
+    "schedule-k1l1-main-gated-randomize": [
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308
+    ],
+    "schedule-k1l1-main-gated-shared-fixed": [
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308
+    ],
+    "schedule-k1l1-main-gated-shared-rotate": [
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308
+    ],
+    "schedule-k1l1-main-gated-terminal": [
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308
+    ],
+    "schedule-k1l1-panel-gated-anchor": [
+      501,
+      502,
+      503,
+      504,
+      505
+    ],
+    "schedule-k1l1-panel-gated-credit": [
+      501,
+      502,
+      503,
+      504,
+      505
+    ],
+    "schedule-k1l1-panel-gated-ind-fixed": [
+      501,
+      502,
+      503,
+      504,
+      505
+    ],
+    "schedule-k1l1-panel-product-anchor": [
+      501,
+      502,
+      503,
+      504,
+      505
+    ],
+    "schedule-k1l1-panel-product-credit": [
+      501,
+      502,
+      503,
+      504,
+      505
+    ],
+    "schedule-k1l1-panel-product-ind-fixed": [
+      501,
+      502,
+      503,
+      504,
+      505
+    ],
+    "schedule-k1l8-main-gated-credit": [
+      301,
+      302,
+      303,
+      304
+    ],
+    "schedule-k1l8-main-gated-ind-fixed": [
+      301,
+      302,
+      303,
+      304
+    ],
+    "schedule-k1l8-main-gated-masked": [
+      301,
+      302,
+      303,
+      304
+    ],
+    "schedule-k1l8-main-gated-shared-fixed": [
+      301,
+      302,
+      303,
+      304
+    ],
+    "schedule-k1l8-main-gated-terminal": [
+      301,
+      302,
+      303,
+      304
+    ],
+    "schedule-k2l1-main-gated-credit": [
+      301,
+      302,
+      303,
+      304
+    ],
+    "schedule-k2l1-main-gated-ind-fixed": [
+      301,
+      302,
+      303,
+      304
+    ],
+    "schedule-k2l1-main-gated-shared-fixed": [
+      301,
+      302,
+      303,
+      304
+    ],
+    "schedule-k2l1-main-gated-terminal": [
+      301,
+      302,
+      303,
+      304
+    ],
+    "schedule-k2l8-main-gated-credit": [
+      301,
+      302,
+      303,
+      304
+    ],
+    "schedule-k2l8-main-gated-ind-fixed": [
+      301,
+      302,
+      303,
+      304
+    ],
+    "schedule-k2l8-main-gated-masked": [
+      301,
+      302,
+      303,
+      304
+    ],
+    "schedule-k2l8-main-gated-shared-fixed": [
+      301,
+      302,
+      303,
+      304
+    ],
+    "schedule-k2l8-main-gated-terminal": [
+      301,
+      302,
+      303,
+      304
+    ]
+  },
+  "sources": {
+    "games.py": "8a5fe5d10dc5c47eb1cab1ece4cc514a8e598850274d6ea328425501861c34e8",
+    "coding_agent.py": "3e0d781ee7b2adf1a893675e39abc82257c1c41b71f9910490fd5e713c2224e6",
+    "scoring.py": "b04632c0f52221e30d84210eb9b0efb4990eb6e7dd5629b477ff3fcc3ec78ec9",
+    "lm.py": "e2e4bd2ce18d4e541033e5f481b2f6c663c560208f58b51369d2208189793dc0",
+    "train.py": "872edbd5e5e8a53695093af621a6d40a94e14425380fe6d0e7bd86366df20361",
+    "campaign.py": "92f7e7b84429bf5a050554c6db1c5924d944975c82bd8f537a98f998c614eeb9"
+  },
+  "torch": "2.6.0",
+  "numpy": "2.3.5",
+  "files": {
+    "bases.npz": "249c6e96326a702ceba0f327c6c579a1ab855e4b4bc6d232c7c5f568352fed38",
+    "circuit-k1l1-main-gated-anchor.npz": "4680471f05bdd4e577d35987eb1e5d05657e5eaa576a8a433a8a50cd643df78a",
+    "circuit-k1l1-main-gated-credit.npz": "4f192a41ea8ae9b1e1b03fb41a0fe2f0523415c81c32e627f8937fd397e76376",
+    "circuit-k1l1-main-gated-ind-fixed.npz": "db6828f67f2069b055c4a78ec52e7b5a0a8ce82bca2ea681fe07ecc56b18f681",
+    "circuit-k1l1-main-gated-ind-rotate.npz": "48452bd8091b67d5e826da31d7ad2fbec792f8a27bfd29c796c0019c34dfa2bb",
+    "circuit-k1l1-main-gated-population.npz": "072bc189eac5e23b0ae90b18045658b694ad4c92f3c13920b94b5eafb36deb44",
+    "circuit-k1l1-main-gated-project-fixed.npz": "a5b1e9be70908c14700b5146b75a3a7ed592b53841c74b9b330435a7ad3640f5",
+    "circuit-k1l1-main-gated-randomize.npz": "040662457dab841d2ff674dd8b731a9114cfe467d232c7d0518b54dc33e632a8",
+    "circuit-k1l1-main-gated-shared-fixed.npz": "2d392b53081477473a1932f43a84f9e781632812a0a5fd64ee2a24e5f8c5a5c6",
+    "circuit-k1l1-main-gated-shared-rotate.npz": "10259226d1be104b7ec364cde8744ce4f3511983f81ec508a114ed456023be59",
+    "circuit-k1l1-main-gated-terminal.npz": "d1142c219132cb88f7d8de999e697800e8a81df99c75a5b6c89a56ed5422af25",
+    "circuit-k1l1-panel-gated-anchor.npz": "be715f2e8ae585d77bf6e2635b0a9d8468469aa5f9693c82d1bab4bfcc54bcb2",
+    "circuit-k1l1-panel-gated-credit.npz": "0b6813e5d0f49471c900f6ce1be14919c4a7e15c2b5473b8f0c4caf02ed8e363",
+    "circuit-k1l1-panel-gated-ind-fixed.npz": "0e796621fb0d11e8ff223948734ee7026a456f48a9114f5d96478a6db4dc43a3",
+    "circuit-k1l1-panel-product-anchor.npz": "4ca01bf424bc9043135a7230f052b0344e4cf76f1a40d39beccbf58bd3215383",
+    "circuit-k1l1-panel-product-credit.npz": "2403d4b85d04616d8b4dcd4d650140734a97a06fc4cf98b7f7103a20256fcdfc",
+    "circuit-k1l1-panel-product-ind-fixed.npz": "14caad3391bebc772074b8a2228cc6c3d7d9c837f9e253cd769a90b8b9cbac05",
+    "circuit-k1l8-main-gated-credit.npz": "db9a60f5b1fc2609749324ddf67f3077bb71b7cca56982f95b68a975942486a7",
+    "circuit-k1l8-main-gated-ind-fixed.npz": "a7d5ab7a534daddeb52de7bc9f2da8a573ca5b7095c2faefbef482740e729c65",
+    "circuit-k1l8-main-gated-masked.npz": "95b7f378342f15a837775153f167043bbddb3a274153a43d33bb982d7b2b8bc3",
+    "circuit-k1l8-main-gated-shared-fixed.npz": "225064dd41536eda0715c4561a3d1b806aa3827dfada93fdc21ed2a7cf14e02b",
+    "circuit-k1l8-main-gated-terminal.npz": "d4816405cfa4fda0868b56e8ef59e7844650d43c11d068167306bd4986ae98df",
+    "circuit-k2l1-main-gated-credit.npz": "d7f808a2bf19ca03bdb315a363760771d11d177657339ed478b2ea39d86b5600",
+    "circuit-k2l1-main-gated-ind-fixed.npz": "2957d9b49a2f57df4b79f9c51a406bb37163a7e846c7d6dd38b7e6c532c536c1",
+    "circuit-k2l1-main-gated-shared-fixed.npz": "a7f1b056c0a3a3479a0647d253851882bbaa50fe7df1828129f70082a36d4046",
+    "circuit-k2l1-main-gated-terminal.npz": "70a8241c57acb882cb7c60452eb8408f0bb337b1136323fd7cb7ca7499b7ba41",
+    "circuit-k2l8-main-gated-credit.npz": "08aea87437b0c890a338e25ca18d8c95a316d22eb0d95588cc380c3f06b28e4d",
+    "circuit-k2l8-main-gated-ind-fixed.npz": "e274f3f0277abf67fd9a4c5d2915435e0fadf0fe481e364efc691deac3020997",
+    "circuit-k2l8-main-gated-masked.npz": "1e8bb226006ff5a1169ac6e67c02fa6da40a63f62a2a99e5da29a43a1f6da26f",
+    "circuit-k2l8-main-gated-shared-fixed.npz": "5eda3cdae8949aa3863e806f0f239cf5fafcc86337c359e91ba749887d705b3d",
+    "circuit-k2l8-main-gated-terminal.npz": "cd236272d1f805b7ebb2b556b3d778c5bcc31e823a6434dcc3806e88515dc4c3",
+    "curves.csv.gz": "513a67de03596a89de7dfbd8c964676bc077f77f53605b602ddcf8ea3b1941f8",
+    "pilot.json": "be447674332749ee2928f38586a0b77e86dac23fd396a20e9b3c41cd55da4e2d",
+    "pretraining.json": "ccebc93a753dbc092217473da341da9be2fece9c6410183b31e50a2de0d85f69",
+    "runs.csv": "1e379cd8a2cf1d9830386a2c95799ee552b0356142a3b5d15ecde71f196038e2",
+    "schedule-k1l1-main-gated-anchor.npz": "d4b0158779f564d6c2c32fb550284e4738f1f030a3d93898e9504f6df23ffeb7",
+    "schedule-k1l1-main-gated-credit.npz": "ded65213dcef9662d157b79e939a0179c29013a3a1e8f193ad50fca8882d1d98",
+    "schedule-k1l1-main-gated-ind-fixed.npz": "cb686f871a124bcfcf3fbc89ad53a87fc021e72cbcfb152477b0367bb3ebec43",
+    "schedule-k1l1-main-gated-ind-rotate.npz": "3e9bdd16f9f3dc314deff680bd8d482b132473331b67ca0a9d7b208fc9ed02db",
+    "schedule-k1l1-main-gated-population.npz": "9589dae3417fcf8810fcc2fe95803c99e31a0bcffa4073dd82db58e648625243",
+    "schedule-k1l1-main-gated-project-fixed.npz": "8c93717c643ab5d68203d182e7ffc72eb898a20c2b8bfddcae60dae2bcd8e23d",
+    "schedule-k1l1-main-gated-randomize.npz": "66cd9a09fc43061b6d8d7c5ed77e09a07cd67882ce4e9b62fb787bb4ea80584e",
+    "schedule-k1l1-main-gated-shared-fixed.npz": "3fc0b78196b489d98014e2298ac1a5c785d0cc6c09775e17b95f1ec437fd15b7",
+    "schedule-k1l1-main-gated-shared-rotate.npz": "482366d1c3039d2ceb8ddb6094cdc416fc2fd84b0d22112b5ad0c938cc43d307",
+    "schedule-k1l1-main-gated-terminal.npz": "a3231c86f7d66e7bf5ae68ffb4a7f8eb1ad54969cb47ea6e383239a6e8dd979e",
+    "schedule-k1l1-panel-gated-anchor.npz": "b46ec12be050064b12987a88a1add4f0d8a413e5fe156bbb6a0b2fa6ef0ecc87",
+    "schedule-k1l1-panel-gated-credit.npz": "02bafe57b394e79be47384a85b38c64a9501529e9891c0ecf03b84f834d74401",
+    "schedule-k1l1-panel-gated-ind-fixed.npz": "0635d8fb2d7a6682f277e4643e2f0222672bce0fcd465cee14782e44d13c5339",
+    "schedule-k1l1-panel-product-anchor.npz": "11d3f845f159efdd8e9aee9162ed2e7af004f0175c4d1fd7b568cd0c1608cac0",
+    "schedule-k1l1-panel-product-credit.npz": "85acd3e6b39ff51d0d641922c63b0e5ee37d6d05210640ba2d2639c24ce0a8cf",
+    "schedule-k1l1-panel-product-ind-fixed.npz": "5f87952e3b71e874dca663a2b6d562e85f1d64513072eb6475288db6868ced4f",
+    "schedule-k1l8-main-gated-credit.npz": "7d7c17af59f30c23a6abb1391e506f9769204409c4f2cae03b2593d9e6782a97",
+    "schedule-k1l8-main-gated-ind-fixed.npz": "50b82c94116b2e99066b19e2534d9bab28401f59b240f7c3a1ec1d2a4a35b271",
+    "schedule-k1l8-main-gated-masked.npz": "e3f1ac269a7bc809f47bd62d70fe8bf64b826b477ed24d5e00c78d26c0548c72",
+    "schedule-k1l8-main-gated-shared-fixed.npz": "3ca5074eb823b6271d9378e4841493e7e2c25493e627a8bf29926763e868dd7d",
+    "schedule-k1l8-main-gated-terminal.npz": "745445167d9266d996c332c462f1fca1e2def2ef8defe1a6a430e2bea873473a",
+    "schedule-k2l1-main-gated-credit.npz": "c2bb4c33addae6efb6c9ae6364428862339c21eb64084dfb1aa51e2483f166f6",
+    "schedule-k2l1-main-gated-ind-fixed.npz": "c32f71de5199aa4feb6f232e5eb0c8e151389ebedfc4fb13f00430664fd48692",
+    "schedule-k2l1-main-gated-shared-fixed.npz": "e961d14591deb18a49d0691913952e4552647d868303717176cab6827b9377fc",
+    "schedule-k2l1-main-gated-terminal.npz": "a5b2d8917ffc6266aa5b8c8088b3317d21b2d0ddb08c1262255ffc771eb1caaa",
+    "schedule-k2l8-main-gated-credit.npz": "f5d65cdce088b4d3e31c0842a0c9f08d248f7a283943ec1e56e566dac5adf6a5",
+    "schedule-k2l8-main-gated-ind-fixed.npz": "dc19c8bc951c876722ba21751cc78c7e6262b37222f40f586792b0c3b8aadc06",
+    "schedule-k2l8-main-gated-masked.npz": "9dec68376b42510e2e3c7fc11671e06e0c8a6c7b55be908ad7d53c8c23c24c46",
+    "schedule-k2l8-main-gated-shared-fixed.npz": "9c76412d477ca6ab34d84d58e8b0c09f8cb031f67786fd95380af51f1fe2477c",
+    "schedule-k2l8-main-gated-terminal.npz": "76476189b5463fcbe43d92ca57b46dca10d98c622e6b809c49ae74e6aa2fdb18",
+    "tuning.json": "fdc8b1c70ab0e557428f8219badab8128318ae6a9035437c9841734e6e8121c3"
+  }
+}

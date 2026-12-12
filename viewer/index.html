@@ -144,6 +144,12 @@ summary{cursor:pointer;color:var(--ink)}
 <p class="caption" id="meaning"></p>
 </section>
 </div>
+<section id="partial" class="panel trace" hidden>
+<h2>What does one example tell us?</h2>
+<p>Both native teams are perfect. Reveal one label at a time. Two dictionaries fit each example. The rule keeps as many symbols unchanged as possible. Scores below use only the two unseen labels, one request at a time.</p>
+<div class="scroll"><table aria-label="Single-example translations"><thead><tr><th>Label shown</th><th>Example</th><th>Chosen map</th><th>Accuracy</th><th>Other map</th><th>Accuracy</th><th>Fair coin</th></tr></thead><tbody id="alternatives"></tbody></table></div>
+<p id="partialSummary"></p>
+</section>
 <section class="panel trace">
 <div class="row"><h2>Request trace</h2><button id="next" class="primary">Next failed swap</button></div>
 <p id="caseText"></p>
@@ -153,7 +159,7 @@ summary{cursor:pointer;color:var(--ink)}
 <details><summary>How to read these scores</summary>
 <p>Each square pairs a planner from one team with an executor from another or its own. Scores average over all legal requests. Two-request episodes require both actions to be correct. Eight-symbol messages repeat the same greedy word and the receiver reads the first.</p>
 <p>The matrix uses the selected direction only. Reverse the roles to see the same pair in the other direction. The study averages both directions against unanchored partners. The open panel consists of newly trained checkpoints. Anchored teams trained with a literal label protocol.</p>
-<p>Translation uses all three aligned sender outputs. A perfect native team needs a distinct symbol per meaning, so translation between two perfect teams guarantees a perfect score. Only the raw score measures unassisted transfer. This snapshot contains public results only.</p>
+<p>Matrix translation uses all three aligned sender outputs. A perfect native team needs a distinct symbol per meaning, so translation between two perfect teams guarantees a perfect score. Only the raw score measures unassisted transfer. The separate one-example table appears for two perfect teams. A map lists the delivered symbols for 0, 1 and 2 in order. A fair coin averages the two compatible dictionaries. This snapshot contains public results only.</p>
 </details>
 </div>
 <noscript>Enable JavaScript to inspect the local policy tables.</noscript>

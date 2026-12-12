@@ -88,3 +88,11 @@ A team name records the split, family, method, seed and member. Each matrix has 
 The main analysis uses the unanchored panel. `statistics/summary.csv` separates that group, the anchored group, each partner family and each unanchored training method. Metrics have suffixes `_lo` and `_hi` for 95% seed intervals. Per-team and per-seed rows, paired contrasts, individual matched directions, calibration controls and kernel diagnostics are alongside it. Self-play in rotating cohorts uses the same member index. `cohort` averages over all three familiar partners in both directions.
 
 The exact horizon checks can be run alone with `python horizon.py`. They require only the standard library. See the [enumeration](artifacts/horizon.json).
+
+## What the cost totals include
+
+The [ledger](artifacts/cost.json) counts one pilot, tuning grid and focal grid plus the public replacement runs. For a second evaluation with the same base models and focal checkpoints, add only the new ledger's `panel` row to the first training total. Adding both `total` rows double-counts 298 runs. Each panel has its own export, analysis and diagnostic times. The [exploratory screens](artifacts/development.json), [independent retraining](verification/training.json) and single-agent Countdown prompts are separate. A terminal call counts one episode. Logical outputs count every planner symbol and executor action in every evaluated episode, including counterfactuals. The trainer batches and reuses logits, so these counts are not model forward passes. Timers include descheduling under load. Energy and host inference were unmetered.
+
+## Additional checks after scoring
+
+Run `python sensitivity.py` on the open release to reconstruct the matched intervals from individual directions, remove the anchor-trained focal teams and restrict both sides to the credit arm. The unanchored replacement panel always excludes anchor-trained partners. One-clue scores keep the two frozen native networks but independently replace one private clue with a draw from its marginal. This preserves the trained decoder. The numbers are achieved scores for that rule and can be lower than the best possible single-view score. These [sensitivity analyses](verification/sensitivity.json) are exploratory and use no further training.

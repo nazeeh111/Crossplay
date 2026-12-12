@@ -82,6 +82,7 @@ function filter(){
   by("tip").hidden=true;
   if(!n) {
     selected=null;
+    by("partial").hidden=true;
     for(const id of ["events","bridge","meaning","es","ps","caseText","note","columns","p","e"])by(id).replaceChildren();
     by("before").textContent=by("after").textContent="—";
     paint();return;
@@ -111,6 +112,16 @@ function update(){
   by("bridge").setAttribute("aria-label",c.map((v,n)=>n+" maps to "+v).join(", "));
   by("meaning").textContent="For labels 0, 1, 2 the planner sends "+p.join(", ")+
     ". The executor’s native partner sends "+q.join(", ")+".";
+  by("partial").hidden=grid[i][i][0]!==1 || grid[j][j][0]!==1;
+  if(!by("partial").hidden){
+    const tests=oneExample(tbl,members[i],members[j]);
+    const avg=key=>fmt(tests.reduce((sum,t)=>sum+t[key],0)/tests.length);
+    by("alternatives").innerHTML=tests.map(t=>"<tr><td>"+t.label+"</td><td>"+t.sent+" → "+
+      t.wanted+"</td><td>"+t.preferred.join("")+"</td><td>"+fmt(t.one)+"</td><td>"+
+      t.other.join("")+"</td><td>"+fmt(t.alternative)+"</td><td>"+fmt(t.uniform)+"</td></tr>").join("");
+    by("partialSummary").textContent="On unseen labels the chosen rule averages "+avg("one")+
+      ". Choosing the two compatible maps equally often scores "+avg("uniform")+".";
+  }
   const schedule=game==="schedule";
   const header=["Request",schedule?"Planner block":"Target lamp", schedule?"Executor block":"Wiring", "Sent","Delivered",
                 schedule?"Raw slot":"Raw input",schedule?"New slot":"New input","Required"];

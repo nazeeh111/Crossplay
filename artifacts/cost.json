@@ -1,0 +1,62 @@
+{
+  "pilot": {
+    "runs": 2,
+    "terminal_calls": 276480,
+    "logical_outputs": 552960,
+    "elapsed_s": 25.718666251006653,
+    "cpu_s": 1.1646130000000001
+  },
+  "tuning": {
+    "runs": 24,
+    "terminal_calls": 3317760,
+    "logical_outputs": 6635520,
+    "elapsed_s": 148.68496712004708,
+    "cpu_s": 10.253787000000004
+  },
+  "main": {
+    "runs": 272,
+    "terminal_calls": 37601280,
+    "logical_outputs": 211230720,
+    "elapsed_s": 10215.820667540049,
+    "cpu_s": 258.17042100000015
+  },
+  "panel": {
+    "runs": 60,
+    "terminal_calls": 8294400,
+    "logical_outputs": 16588800,
+    "elapsed_s": 1649.4263257890002,
+    "cpu_s": 47.583138000000005
+  },
+  "total": {
+    "runs": 358,
+    "terminal_calls": 49489920,
+    "logical_outputs": 235008000,
+    "elapsed_s": 12039.650626700102,
+    "cpu_s": 317.1719590000002
+  },
+  "pretraining": {
+    "gated": {
+      "windows": 928,
+      "seconds": 6.6727541250002105,
+      "cpu": 0.28871
+    },
+    "product": {
+      "windows": 928,
+      "seconds": 8.06185691599967,
+      "cpu": 0.27631099999999975
+    }
+  },
+  "evaluation_including_export": {
+    "pairs": 352064,
+    "seconds": 236.21135400000003,
+    "cpu": 9.583334999999998
+  },
+  "analysis": {
+    "seconds": 477.4748899169999,
+    "cpu": 14.068812000000001
+  },
+  "probe": {
+    "seconds": 214.9213477080002,
+    "cpu": 6.241392000000005
+  }
+}

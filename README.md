@@ -1,37 +1,106 @@
 # Crossplay
 
-**How well does a team work after replacing its planner or executor?**
+**Can a trained team still solve a problem after one member is replaced?**
 
-Crossplay tests two small open-weight language models on scheduling and simulated circuit repair. Each sees a different clue. The planner sends a message, the executor acts and the team receives one binary score at the end. A frozen swap measures transfer. Translating between the two senders’ dictionaries measures how much of the loss the channel explains.
+Crossplay is a CPU benchmark and trainer for pairs of small, open-weight language models. A planner and an executor see different clues. The team receives one score after the last action. The benchmark freezes both roles, replaces one at a time, then changes only the symbols in transit.
 
-## Try the two-convention fixture
+[Partner explorer](explorer.html) · [Training design](DESIGN.md) · [Model card](MODELS.md)
 
-Run from the repository root with Python 3.12. No packages, account or model download are needed for this check.
+## What transferred
+
+**Most teams learned a private convention.** For the pairs below, both native teams solved every request. Only 18.9% of matched scheduling pairs and 16.5% of matched circuit pairs used the same code. The raw column measures compatibility with an unseen partner. The final column uses the original senders' complete dictionaries. These are results from the reproducible open panel.
+
+| Game | Native | Raw swap | One example, unseen meanings | Full dictionary |
+|---|---:|---:|---:|---:|
+| Scheduling | 100% | 37.1% [32.1, 42.1] | 53.8% | 100% |
+| Circuit repair | 100% | 33.9% [31.4, 36.0] | 51.4% | 100% |
+
+A perfect three-symbol sender has to use all three symbols. With both dictionaries, translating between two perfect teams is guaranteed to work. One aligned example leaves two possible dictionaries. The test scores only the two meanings the translator did not observe. Equally likely compatible completions scored 50.9% and 50.0%. The advantage was uncertain in both games, at +2.9 [−2.1, 7.7] and +1.4 [−1.6, 4.3] percentage points. Brackets show exploratory 95% intervals from resampling eight focal and five partner seed blocks. Compare [code frequencies and matched scores](artifacts/statistics/matched.json) with [all trained teams](artifacts/statistics/summary.csv).
+
+The matched comparison covers 10,492 directed swaps in scheduling and 4,590 in circuit repair. **Including all training outcomes** changes the question. For each game, 240 focal teams faced 60 unanchored replacements in both directions.
+
+| Game | Native | Raw swap | Gap in points | Mean worst swap | Full dictionary |
+|---|---:|---:|---:|---:|---:|
+| Scheduling | 84.4% | 35.5% | 49.0 | 0.0% | 78.7% |
+| Circuit repair | 76.6% | 33.5% | 43.2 | 0.0% | 74.4% |
+
+Sharing perturbations and rotating partners produced no clear improvement in raw transfer. Rotation lowered mean native accuracy. All 24 anchor-trained teams per game scored 100% with every one of 30 unseen partners trained on the same protocol. Against unanchored replacements their averages fell to 38.8% and 30.3%. A common rule helped when both sides had learned it.
+
+A [post hoc check](verification/sensitivity.json) removes the focal teams exposed to that rule and repeats the comparison for credit-trained teams alone. It also measures achieved accuracy with only one real clue. With only the planner’s clue, the native pair scored 35.1% and 33.3% under independent imputation. With only the executor’s clue it scored 37.7% and 33.3%. The theoretical ceilings are 50% and 33.3%.
+
+The models use three-word contexts and constrained outputs. These games test new partners on the original request distribution. Both the tiny vocabulary and the absence of negotiation limit how far the results generalize.
+
+## Replay without training
+
+Clone this repository, enter its root and run the standard-library checks with Python 3.12.
 
 ```sh
 python3 games.py
-python3 coding_agent.py
+python3 replay.py --write work/recomputed
+python3 audit.py
 ```
 
-Every legal observation pair is scored. Rows select the planner convention and columns the executor convention. The two conventions send the literal label or its cyclic shift.
+The first command enumerates the solver and referee, measures the single-view ceilings and plays the two fixed conventions. The second recomputes **352,064 raw and 352,064 translated scores**, verifies every action against the recorded traces and writes the 16 wide CSVs to `work/recomputed/`. The third independently checks the primary metrics, matched swap counts and calibration baselines.
 
-| Game | Raw scores by row | Translated scores by row | Best possible with either clue alone |
-|---|---|---|---|
-| Scheduling | (1, 0.5), (0, 1) | (1, 1), (1, 1) | 1/2 |
-| Circuit repair | (1, 0), (0, 1) | (1, 1), (1, 1) | 1/3 |
+The two scripted conventions send a literal label or its cyclic shift. Rows choose the planner and columns the executor.
 
-Inspect the [messages and actions](artifacts/fixture.json) or read the [rules](brief.md). These are scripted controls. Perfect teams in both games must send a permutation of three symbols. Access to both complete dictionaries guarantees recovery for any two perfect teams.
+| Fixed fixture | Raw rows | Translated rows |
+|---|---|---|
+| Scheduling | (1, 0.5), (0, 1) | (1, 1), (1, 1) |
+| Circuit repair | (1, 0), (0, 1) | (1, 1), (1, 1) |
 
-## Train the pilot
+For an interactive view, open [explorer.html](explorer.html) locally after cloning or downloading it. Choose the game, filter the two axes and select a square. Reverse the roles to see the other swap. The viewer works offline. Its mean is directional and follows the visible filters. The paper averages both directions.
 
-The trainer uses CPU PyTorch and initializes from local synthetic next-word pretraining. No external weights are required.
+### Follow one exchange
+
+For a concrete failure, use circuit repair, one request and one symbol. Select `main.gated.credit.301.0` as planner and `panel.product.credit.502.0` as executor. Both solve 18 of 18 requests with their original partners. The planner sends `102` for labels 0, 1, 2. The receiver expects `021`.
+
+For target lamp 0 and wiring `012`, the planner sends 1. The receiver treats this as lamp 2 and selects input 2. The dictionary `201` maps symbol 1 to 0, so the receiver selects the correct input 0. This deliberately chosen pair goes from 0/18 to 18/18. Inspect the [complete circuit trace](artifacts/matrices/circuit-k1l1-traces.csv.gz) for every other pairing.
+
+## Decode the released weights
 
 ```sh
 python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python campaign.py pilot
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python verify_freeze.py
+python replay.py --weights
+python sensitivity.py
+python -m unittest discover -v
 ```
 
-The pilot checks both the fixed conventions and a learned swap with matched perfect self-play. A failed pilot stops the campaign. Runs use three independent weight vectors per role, fixed or rotating partners, and a common budget measured in terminal score calls. Checkpoints under `work/` include optimizer and random-number state. Rerun a command after interruption. Use a fresh directory such as `--folder work/new` after changing the trainer.
+The FP32 arrays include every coordinate. The [focal hashes](focal.json) were [published before scoring](https://github.com/nazeeh111/Crossplay/commit/32b09b89a4ef784a6b322f7ce87c0d66d8705bbd). Replay decodes the released weights, checks the resulting policies and recomputes the full matrix. [Five independent retraining checks](verification/training.json) include shared and independent noise, role credit, long messages and anchor training.
 
-[Reproduction guide](REPRODUCE.md) · [Study design](DESIGN.md) · [Model](lm.py) · [Trainer](train.py) · [Campaign](campaign.py) · [Swap and translation rules](scoring.py) · [MIT license](LICENSE)
+## Train your own teams
+
+```sh
+python reproduce.py --pilot-only --folder work/my-run
+python reproduce.py --folder work/my-run
+```
+
+The first command validates fixed conventions and requires a learned swap failure with matched self-play and recovery in both games. The second resumes from those checkpoints and performs selection, training, freezing, open partner generation and evaluation. Rerun after interruption. [Reproduction instructions](REPRODUCE.md) include the smaller training check, the upstream ES comparison and private evaluation with `--sealed`.
+
+The ES factorial crosses independent or shared weight noise with fixed or rotating partners. Sharing changes the smoothed objective and the update subspace. A projection control separates part of that effect. Additional comparisons use policy gradients with and without role-level credit, a shuffled population, random channel permutations, a shared-protocol training intervention, a one-shot coding agent and a literal protocol.
+
+The open experiment used 358 runs and 49,489,920 team scores. The design budgets 60 additional private runs for a total of 57,784,320. The 40 development runs used 6,497,280 additional scores. The reduced Countdown run reproduced the upstream update but lost held-out accuracy, from 6/12 to 4/12. See [costs and limitations](REPRODUCE.md).
+
+**Privacy.** The published panel is reusable development data. A new sealed run draws disjoint seeds after verifying its focal checkpoint manifest. Keep the resulting private directory outside any distribution. Neither the privately evaluated partners nor their outputs are part of the public data.
+
+## Rebuild the viewer
+
+Run `python viewer/build.py` and `node viewer/verify.js < explorer.html` to verify the offline matrix and one-example calculations against the traces and calibration results.
+
+## Evidence
+
+| Question | Inspect |
+|---|---|
+| Do both agents need the message? | [Rules](brief.md) · [Independent solver and referee](games.py) · [Fixed fixture](artifacts/fixture.json) |
+| Was training gated? | [Development failures](artifacts/development.json) · [Pilot](artifacts/models/pilot.json) · [Tuning](artifacts/models/tuning.json) |
+| What did each team learn? | [Model](lm.py) · [Trainer](train.py) · [Weights](artifacts/models) · [Policy tables](artifacts/policies.json) |
+| What breaks on a swap? | [Matrices and traces](artifacts/matrices) · [Individual metrics](artifacts/statistics/metrics.csv) · [Seed means](artifacts/statistics/seeds.csv) |
+| Does changing training help? | [Paired effects](artifacts/statistics/effects.json) · [Smoothing and repetition](artifacts/statistics/probes.json) |
+| Does message length equal effective horizon? | [Finite checks](artifacts/horizon.json) · [Variance analysis](horizon.py) |
+| What did the single-agent ES check reproduce? | [Countdown curve](artifacts/countdown/countdown.json) · [Reference parity](artifacts/countdown/upstream.json) |
+| What did it cost? | [Open run accounting](artifacts/cost.json) · [Per-run times and reward calls](artifacts/models/runs.csv) |
+
+Original code, synthetic examples and locally trained weights use the [MIT license](LICENSE). The [upstream ES repository](https://github.com/VsonicV/es-at-scale) has separate terms. Its implementation and data are excluded.
