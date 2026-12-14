@@ -1,0 +1,43 @@
+name: Open partner explorer
+on:
+  pull_request:
+    paths:
+      - viewer/**
+      - explorer.html
+      - artifacts/**
+      - replay.py
+      - .github/workflows/explorer.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Replay the open tables without loading weights or training
+        run: |
+          python -B -S viewer/build.py --check
+          node viewer/verify.js < explorer.html
+          node viewer/test_controls.js
+      - name: Inspect both directions, keyboard use, reflow and accessibility
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" --no-save --ignore-scripts playwright-core@1.65.0 axe-core@4.12.1
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" node viewer/test_browser.cjs
+      - name: Save public explorer screens
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: crossplay-explorer
+          path: work/screens/*.png
+          retention-days: 7

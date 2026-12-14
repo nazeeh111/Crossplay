@@ -53,9 +53,17 @@ The two scripted conventions send a literal label or its cyclic shift. Rows choo
 
 For an interactive view, open [explorer.html](explorer.html) locally after cloning or downloading it. Choose the game, filter the two axes and select a square. Reverse the roles to see the other swap. The viewer works offline. Its mean is directional and follows the visible filters. The paper averages both directions.
 
+### Reproduce the paper comparison
+
+Open [explorer.html](explorer.html) locally and choose **Scheduling → Paper sample**. The two axes contain perfect native teams from the focal and unanchored groups. The matrix shows one direction. Its mean is **36.9%**. Reverse the roles and the mean becomes **37.4%**. Across all 10,492 distinct directions the score is **37.1%**, as in the paper. In 677 of the 5,246 cells, changing which partner plans changes the raw score. **Next raw gap** jumps to one of those cells. The matched circuit sample has no such differences.
+
+Each filtered cell contributes one ordered pair. The comparison adds a reversed pair only if it is missing. With **All teams**, reversing the square matrix adds no pairs. Other filters describe the selected subset. The paired estimate and uncertainty calculations in the paper use the [recorded study design](DESIGN.md).
+
+**Larger cells** shows a neighborhood around the current pair with rounded percentages. Use the arrows, Home and End, or the planner and executor selectors. Control with Home or End jumps to a corner. The readout reports the selected cell in the whole matrix. Enlarging a region leaves the sample and its averages unchanged.
+
 ### Follow one exchange
 
-For a concrete failure, use circuit repair, one request and one symbol. Select `main.gated.credit.301.0` as planner and `panel.product.credit.502.0` as executor. Both solve 18 of 18 requests with their original partners. The planner sends `102` for labels 0, 1, 2. The receiver expects `021`.
+Choose **Worked example** to open a concrete failure in circuit repair, one request and one symbol. To reproduce it manually, select `main.gated.credit.301.0` as planner and `panel.product.credit.502.0` as executor. Both solve 18 of 18 requests with their original partners. The planner sends `102` for labels 0, 1, 2. The receiver expects `021`.
 
 For target lamp 0 and wiring `012`, the planner sends 1. The receiver treats this as lamp 2 and selects input 2. The dictionary `201` maps symbol 1 to 0, so the receiver selects the correct input 0. This deliberately chosen pair goes from 0/18 to 18/18. Inspect the [complete circuit trace](artifacts/matrices/circuit-k1l1-traces.csv.gz) for every other pairing.
 
@@ -92,7 +100,17 @@ The open experiment used 358 runs and 49,489,920 team scores. The design budgets
 
 With the open artifacts in place, run `python paper/build_tables.py`, then `python paper/package.py`. This creates the submission archive, extracts it and compiles the enclosed `main.tex` using pdfLaTeX. The optional `--both` checks the archive with an offline Tectonic installation as well. The bibliography is included in the source.
 
-Run `python viewer/build.py` and `node viewer/verify.js < explorer.html` to verify the offline matrix and one-example calculations against the traces and calibration results. Run `node viewer/test_controls.js` for the controller tests, including role reversal, empty filters, keyboard navigation and the worked circuit example.
+Check the distributed explorer before rebuilding it. These commands read only the open release and use Python 3.12 and Node.js.
+
+```sh
+python3 viewer/build.py --check
+node viewer/verify.js < explorer.html
+node viewer/test_controls.js
+```
+
+The Python check replays the public tables and compares the complete HTML. The Node check verifies each planner, executor, dictionary, ordered action and hit against the compressed traces, plus both matched means and the one-example scores. The [controls test](viewer/test_controls.js) covers role reversal, overlapping groups, keyboard navigation, empty filters and the worked exchange. To replace the HTML after deliberate changes, run `python3 viewer/build.py`. The standalone file makes no network requests. Its embedded checksum catches accidental drift. Compare the release files independently for provenance.
+
+The [browser test](viewer/test_browser.cjs) uses Chrome, Playwright Core and axe on an intercepted copy of the open explorer. The [workflow](.github/workflows/explorer.yml) records the tested widths and dependency versions. Browser test dependencies are optional for readers.
 
 ## Evidence
 
