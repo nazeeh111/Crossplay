@@ -19,7 +19,7 @@ class Tag{
   constructor(){this.value="";this.textContent="";this.innerHTML="";this.hidden=false;this.style={};this.dataset={};}
   getBoundingClientRect(){return {width:600,height:384,top:0,left:0};}
   getContext(key){assert.equal(key,"2d");return ctx;}
-  replaceChildren(...items){this.items=items; this.value=items.length?items[0].value:""; this.textContent="";}
+  replaceChildren(...items){this.items=items; this.value=items.length?items[0].value:""; this.textContent=this.innerHTML="";}
   setAttribute(n,v){this[n]=String(v);}
 }
 for(const tag of page.matchAll(/ id="([^"]+)"/g)){assert(!handles.has(tag[1]));handles.set(tag[1],new Tag());}
@@ -113,8 +113,17 @@ assert.equal(text("before"),"0.0%");assert.equal(text("after"),"100.0%");
 const check=global.identity;
 global.identity=()=>-1;
 set("cell","28");assert(!get("failure").hidden && get("content").hidden);
+for(const id of ["mean","cal","min","count","both","comparison","pId","eId","selection","caseText","tip"])
+  assert.equal(text(id),"",id);
+for(const id of ["events","bridge","alternatives"])assert.equal(get(id).innerHTML,"",id);
+for(const id of ["p","e"]){assert.equal(get(id).title,"");assert.equal(get(id).items.length,0);}
+assert.equal(get("before").textContent,"—");
+assert.equal(get("matrix").width,0);
+assert(get("cursor").hidden);
 global.identity=check;
 set("cell","11");assert(get("failure").hidden && !get("content").hidden);
+assert.equal(text("both"),"33.9%");
+assert(get("events").innerHTML.includes("<td>"));
 // The union is smaller than twice the matrix when the axes overlap.
 const fixture=[
   [[1,1],[.5,1],[0,1]],

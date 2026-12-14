@@ -321,9 +321,27 @@ const titleFor = id => {
   return (split==="panel" ? (family==="gated"?"Gated":"Product")+" · " : "Focal · ")+
     methods[method]+" · "+seed+"."+index;
 };
-function showError() {
+function clearPair(){
   selected=null;
-  rows=[];cols=[];
+  by("partial").hidden=true;
+  for(const id of ["events","bridge","meaning","es","ps","caseText","note","columns","p","e",
+                    "pId","eId","partialSummary","alternatives","reversed"])by(id).replaceChildren();
+  by("p").title=by("e").title="";
+  by("bridge").setAttribute("aria-label","No selected dictionary");
+  by("matrix").setAttribute("aria-label","No pairs match the filters.");
+  by("selection").textContent="No pair selected.";
+  by("before").textContent=by("after").textContent="—";
+  by("tip").hidden=by("cursor").hidden=true;
+  by("tip").textContent="";
+}
+function showError() {
+  clearPair();
+  rows=[];cols=[];viewRows=[];viewCols=[];
+  for(const id of ["mean","cal","min","both","bothLabel","count","comparison","selection","rowaxis","colaxis"])
+    by(id).textContent="";
+  by("matrix").width=0;
+  by("matrix").tabIndex=-1;
+  by("matrix").setAttribute("aria-label","Unverified view");
   by("headline").textContent="This view could not be verified.";
   by("content").hidden=true;
   by("failure").hidden=false;
@@ -392,15 +410,7 @@ function filter(){
   by("trace").hidden=!n;
   by("tip").hidden=true;
   if(!n) {
-    selected=null;
-    by("partial").hidden=true;
-    for(const id of ["events","bridge","meaning","es","ps","caseText","note","columns","p","e",
-                      "pId","eId","partialSummary","alternatives","reversed"])by(id).replaceChildren();
-    by("p").title=by("e").title="";
-    by("bridge").setAttribute("aria-label","No selected dictionary");
-    by("matrix").setAttribute("aria-label","No pairs match the filters.");
-    by("selection").textContent="No pair selected.";
-    by("before").textContent=by("after").textContent="—";
+    clearPair();
     paint();return;
   }
   if(!selected || !rows.includes(selected[0]) || !cols.includes(selected[1]))
