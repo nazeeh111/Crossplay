@@ -22,6 +22,41 @@ function scorePair(tbl,members,k,i,j){
   return [(before/n)**k,(after/n)**k,code,before,after];
 }
 
+function tracePair(tbl, source, target, code) {
+  const [p] = tbl.teams[source], [,executor] = tbl.teams[target];
+  return tbl.rows.map(([x,state,required])=>{
+    const sent=p[x], delivered=codes[code][sent];
+    return {x,state,required,sent,delivered, raw:executor[3*state+sent], translated:executor[3*state+delivered]};
+  });
+}
+
+// A local consistency check over the ordered public policies and request support.
+// The independent release check compares each action with the archived trace.
+function identity(tbl,members) {
+  const text=JSON.stringify([tbl.rows,members.map(id=>[id,...tbl.teams[id]])]);
+  let checksum=2166136261;
+  for(let i=0;i<text.length;i++)checksum=Math.imul(checksum^text.charCodeAt(i),16777619)>>>0;
+  return checksum;
+}
+
+function directionStats(grid,rows,cols) {
+  const planners=new Set(rows),executors=new Set(cols);
+  let raw=0,translated=0,opposite=0,extra=0,directions=0,changed=0,misses=0,low=1,example=null;
+  for(const i of rows)for(const j of cols){
+    const [x,y]=grid[i][j],back=grid[j][i][0];
+    raw+=x; translated+=y; opposite+=back; directions++;
+    if(x<low){low=x;example=[i,j];}
+    if(x<1)misses++;
+    if(x!==back)changed++;
+    // Include a reversed pair only when it was absent from the original matrix.
+    if(!planners.has(j)||!executors.has(i)){extra+=back;directions++;}
+  }
+  const n=rows.length*cols.length;
+  return {n,directions,changed,misses,example,
+    raw:n?raw/n:null, translated:n?translated/n:null, low:n?low:null,
+    reverse:n?opposite/n:null, both:n?(raw+extra)/directions:null};
+}
+
 function fold(checksum,r) {
   return Math.imul(checksum ^ (r[3]*128+r[4]*6+r[2]),16777619)>>>0;
 }
@@ -39,4 +74,4 @@ function oneExample(tbl,source,target) {
             one:rates[0],alternative:rates[1],uniform:(rates[0]+rates[1])/2};
   });
 }
-if(typeof module!=="undefined")module.exports={scorePair,fold,codes,oneExample};
+if(typeof module!=="undefined")module.exports={scorePair,fold,codes,oneExample,tracePair,identity,directionStats};

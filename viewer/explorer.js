@@ -2,7 +2,7 @@
 const by = id => document.getElementById(id);
 const fmt = x => (100*x).toFixed(1)+"%";
 const number = n => n.toLocaleString("en-US");
-const all = JSON.parse(by("data").textContent);
+let all, viewRows=[], viewCols=[], zoomed=false;
 const options = (select, pairs, value) => {
   select.replaceChildren(...pairs.map(([v, text]) => new Option(text, v)));
   if (pairs.some(([v]) => v === value)) select.value = value;
@@ -27,24 +27,37 @@ const titleFor = id => {
     methods[method]+" · "+seed+"."+index;
 };
 function showError() {
-  by("content").hidden=true; by("failure").hidden=false;
+  selected=null;
+  rows=[];cols=[];
+  by("headline").textContent="This view could not be verified.";
+  by("content").hidden=true;
+  by("failure").hidden=false;
 }
-function load(){
-  [k,l] = Array.from(by("cell").value, Number);
-  tbl = all[game+"-k"+k+"l"+l];
-  members = Object.keys(tbl.teams).sort();
-  let checksum = 2166136261;
-  grid = members.map((a,i)=>members.map((b,j)=>{
-    const r=scorePair(tbl,members,k,i,j);
-    checksum=fold(checksum,r);
-    return r;
-  }));
-  if (checksum !== tbl.check) {showError();return;}
-  by("failure").hidden=true;by("content").hidden=false;
-  const arms=Array.from(new Set(members.filter(x=>x.startsWith("main.")).map(x=>x.split(".")[2])));
-  const filters=[...groups,...arms.map(m=>["only-"+m, "Focal · "+methods[m]])];
-  for(const id of ["source","target"]) options(by(id),filters,by(id).value || (id==="source"?"main":"panel"));
-  selected=null; filter();
+
+function load(worked=false){
+  try {
+    all ||= JSON.parse(by("data").textContent);
+    [k,l] = Array.from(by("cell").value, Number);
+    tbl = all[game+"-k"+k+"l"+l];
+    members = Object.keys(tbl.teams).sort();
+    let checksum = identity(tbl,members);
+    grid = members.map((a,i)=>members.map((b,j)=>{
+      const r=scorePair(tbl,members,k,i,j);
+      checksum=fold(checksum,r);
+      return r;
+    }));
+    if(checksum!==tbl.check){showError();return;}
+    by("failure").hidden=true;
+    by("content").hidden=false;
+    const arms=Array.from(new Set(members.filter(x=>x.startsWith("main.")).map(x=>x.split(".")[2])));
+    const filters=[...groups,...arms.map(m=>["only-"+m, "Focal · "+methods[m]])];
+    for(const id of ["source","target"])
+      options(by(id),filters,by(id).value || (id==="source"?"main":"panel"));
+    selected=worked ? ["main.gated.credit.301.0","panel.product.credit.502.0"].map(id=>members.indexOf(id)) : null;
+    filter();
+  } catch(error) {
+    showError();
+  }
 }
 function accepts(index,kind){
   const [split,family,method]=members[index].split(".");
@@ -62,28 +75,36 @@ function indices(id){
 }
 function filter(){
   rows=indices("source"); cols=indices("target");
-  const n=rows.length*cols.length;
-  let raw=0, cal=0, low=1, failures=0, example;
-  for (const i of rows) for(const j of cols) {
-    const [x,y] = grid[i][j];
-    raw+=x;cal+=y;
-    if(x<1){failures++;if (!example || x<low)example=[i,j];}
-    low=Math.min(low,x);
-  }
+  const stats=directionStats(grid,rows,cols);
+  const {n,misses,changed,example}=stats;
   by("count").textContent=number(n);
-  for(const [id,v] of [["mean",raw/n],["cal",cal/n],["min",low]])by(id).textContent=n?fmt(v):"—";
+  for(const [id,v] of [["mean",stats.raw],["cal",stats.translated],["min",stats.low],["both",stats.both]])
+    by(id).textContent=n?fmt(v):"—";
   by("headline").textContent=n ?
-    number(failures)+" of "+number(n)+" visible pairs miss a request before translation." :
+    number(misses)+" of "+number(n)+" filtered cells miss a request before translation." :
     "No pairs meet these filters. Clear the native score filter or choose all teams.";
-  by("rowaxis").textContent=rows.length+" planners ↓";
-  by("colaxis").textContent=cols.length+" executors →";
-  by("p").disabled=by("e").disabled=by("reverse").disabled=!n;
-  by("next").disabled=!failures;
+  const paper=by("perfect").checked && k===1 && l===1 &&
+    [by("source").value,by("target").value].sort().join("/")==="main/panel";
+  by("bothLabel").textContent=paper?"Paper sample · raw in both directions":"Raw in both directions";
+  by("comparison").textContent=n ?
+    number(stats.directions)+" distinct ordered pairs. Reversing the matrix gives "+fmt(stats.reverse)+
+    " raw. "+number(changed)+" of "+number(n)+" cells change score." :
+    "Choose a different group to compare both directions.";
+  by("gap").disabled=!changed;
+  by("p").disabled=by("e").disabled=by("reverse").disabled=by("zoom").disabled=!n;
+  by("matrix").tabIndex=n?0:-1;
+  by("next").disabled=!misses;
+  by("trace").hidden=!n;
   by("tip").hidden=true;
   if(!n) {
     selected=null;
     by("partial").hidden=true;
-    for(const id of ["events","bridge","meaning","es","ps","caseText","note","columns","p","e"])by(id).replaceChildren();
+    for(const id of ["events","bridge","meaning","es","ps","caseText","note","columns","p","e",
+                      "pId","eId","partialSummary","alternatives","reversed"])by(id).replaceChildren();
+    by("p").title=by("e").title="";
+    by("bridge").setAttribute("aria-label","No selected dictionary");
+    by("matrix").setAttribute("aria-label","No pairs match the filters.");
+    by("selection").textContent="No pair selected.";
     by("before").textContent=by("after").textContent="—";
     paint();return;
   }
@@ -91,16 +112,16 @@ function filter(){
     selected=example || [rows[0],cols[0]];
   for(const [id,ids] of [["p",rows],["e",cols]])
     options(by(id),ids.map(i=>[String(i),titleFor(members[i])]));
-  update();
+  update(true);
 }
-function update(){
+function update(redraw=false){
   if(!selected)return;
-  const [i,j] = selected, [p] = tbl.teams[members[i]], [q,e] = tbl.teams[members[j]];
+  const [i,j] = selected, [p] = tbl.teams[members[i]], [q] = tbl.teams[members[j]];
   const [x,y,d] = grid[i][j], c=codes[d];
   for (const [id,index] of [["p",i],["e",j]]){
     by(id).value=String(index);
     by(id+"s").textContent=fmt(grid[index][index][0])+" native";
-    by(id).title=members[index];
+    by(id).title=by(id+"Id").textContent=members[index];
   }
   by("before").textContent=fmt(x);by("after").textContent=fmt(y);
   const X=i=>120+i*76;
@@ -127,42 +148,91 @@ function update(){
                 schedule?"Raw slot":"Raw input",schedule?"New slot":"New input","Required"];
   by("columns").innerHTML="<tr>"+header.map(txt=>"<th>"+txt+"</th>").join("")+"</tr>";
   const act=(a,t)=>'<td class="'+(a===t?"good":"bad")+'">'+a+(a===t?" hit":" miss")+"</td>";
-  by("events").innerHTML=tbl.rows.map(([x,state,a],r)=>{
-    const y=schedule?state:codes[state].join(""),m=p[x],delivered=c[m];
+  by("events").innerHTML=tracePair(tbl,members[i],members[j],d).map((step,r)=>{
+    const {x,state,required:a,sent:m,delivered,raw,translated}=step;
+    const y=schedule?state:codes[state].join("");
     return "<tr><td>"+(r+1)+"</td><td>"+x+"</td><td>"+y+"</td><td>"+m+"</td><td>"+delivered+
-      "</td>"+act(e[3*state+m],a)+act(e[3*state+delivered],a)+"<td>"+a+"</td></tr>";
+      "</td>"+act(raw,a)+act(translated,a)+"<td>"+a+"</td></tr>";
   }).join("");
   by("caseText").textContent="For this pair, "+grid[i][j][3]+" of "+tbl.rows.length+" requests succeed before translation and "+
     grid[i][j][4]+" after. "+(k===2?"The episode score squares the one-request rate.":"Each episode contains one request.");
   by("note").textContent=(schedule?"The booked slot must be free for both roles.":"Wiring lists the lamp reached by inputs 0, 1 and 2 in order.")+
     (l===8?" Each displayed symbol repeats eight times.":"")+" A hit means the action is correct.";
-  paint();
+  by("tip").hidden=true;
+  by("reversed").textContent="Reversed · "+fmt(grid[j][i][0])+" raw · "+fmt(grid[j][i][1])+" translated";
+  if(redraw || !viewRows.includes(i) || !viewCols.includes(j))paint();
+  else highlight();
 }
+
+function highlight(){
+  const [i,j]=selected, cursor=by("cursor");
+  cursor.hidden=false;
+  by("matrix").setAttribute("aria-label","Partner matrix. "+members[i]+" to "+members[j]+
+    ". Use arrow keys to move or select each team below.");
+  cursor.style.width=(100/viewCols.length)+"%";
+  cursor.style.height=(100/viewRows.length)+"%";
+  cursor.style.left=(100*(viewCols.indexOf(j)+.5)/viewCols.length)+"%";
+  cursor.style.top=(100*(viewRows.indexOf(i)+.5)/viewRows.length)+"%";
+  by("selection").textContent="Row "+(rows.indexOf(i)+1)+", column "+(cols.indexOf(j)+1)+
+    " · "+(mode?"Translated ":"Raw ")+fmt(grid[i][j][mode])+" · Reverse "+fmt(grid[j][i][mode]);
+}
+
+function viewport(ids,selectedId,length){
+  if(!zoomed)return ids;
+  const count=Math.max(1,Math.floor(length/28));
+  const start=Math.max(0,Math.min(ids.indexOf(selectedId)-Math.floor(count/2),ids.length-count));
+  return ids.slice(start,start+count);
+}
+
 function paint(){
   const cvs=by("matrix"),{width:w,height:h}=cvs.getBoundingClientRect();
   if(w<1||h<1)return;
-  const ratio=window.devicePixelRatio||1;
-  cvs.width=Math.round(w*ratio);cvs.height=Math.round(h*ratio);
-  const ctx=cvs.getContext("2d");ctx.scale(ratio,ratio);
-  if(!selected){ctx.fillStyle="#656565";ctx.font="14px system-ui";ctx.fillText("No policies in this selection",12,28);return;}
-  const dx=w/cols.length,dy=h/rows.length;
-  rows.forEach((i,r)=>cols.forEach((j,s)=>{
-    ctx.fillStyle=color(grid[i][j][mode]);
-    ctx.fillRect(Math.floor(s*dx),Math.floor(r*dy),Math.ceil(dx)+1,Math.ceil(dy)+1);
+  const ratio=Math.min(2,window.devicePixelRatio||1);
+  viewRows=viewport(rows,selected?.[0],h);viewCols=viewport(cols,selected?.[1],w);
+  function span(ids,shown){
+    const first=ids.indexOf(shown[0])+1;
+    return ids.length===shown.length?ids.length:first+"–"+(first+shown.length-1)+" of "+ids.length;
+  }
+  by("rowaxis").textContent=span(rows,viewRows)+" planners ↓";
+  by("colaxis").textContent=span(cols,viewCols)+" executors →";
+  by("scale").textContent=zoomed&&selected?"Rounded percentages":"Score";
+  cvs.width=Math.max(viewCols.length,Math.round(w*ratio));
+  cvs.height=Math.max(viewRows.length,Math.round(h*ratio));
+  const ctx=cvs.getContext("2d");
+  if(!selected){
+    by("cursor").hidden=true;
+    ctx.scale(ratio,ratio);
+    ctx.fillStyle="#595959";ctx.font="14px system-ui";
+    ctx.fillText("No policies in this selection",12,28);
+    return;
+  }
+  const x=i=>Math.round(i*cvs.width/viewCols.length), y=i=>Math.round(i*cvs.height/viewRows.length);
+  if(zoomed){
+    ctx.font="600 "+(12*ratio)+"px system-ui";
+    ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.strokeStyle="rgba(16,36,72,.28)";ctx.lineWidth=ratio;
+  }
+  viewRows.forEach((i,r)=>viewCols.forEach((j,s)=>{
+    const value=grid[i][j][mode],left=x(s),top=y(r),width=x(s+1)-left,height=y(r+1)-top;
+    ctx.fillStyle=color(value);
+    ctx.fillRect(left,top,width,height);
+    if(zoomed){
+      ctx.strokeRect(left,top,width,height);
+      ctx.fillStyle=value>=6/9?"white":"black";
+      ctx.fillText(String(Math.round(100*value)),left+width/2,top+height/2);
+    }
   }));
   const code=i=>tbl.teams[members[i]][0].join("");
-  ctx.strokeStyle="rgba(255,255,255,0.85)";ctx.lineWidth=1;ctx.beginPath();
-  rows.forEach((id,r)=>{if(r&&code(id)!==code(rows[r-1])){ctx.moveTo(0,r*dy);ctx.lineTo(w,r*dy);}});
-  cols.forEach((id,s)=>{if(s&&code(id)!==code(cols[s-1])){ctx.moveTo(s*dx,0);ctx.lineTo(s*dx,h);}});
+  ctx.strokeStyle="rgba(255,255,255,0.85)";ctx.lineWidth=ratio;ctx.beginPath();
+  viewRows.forEach((id,r)=>{if(r&&code(id)!==code(viewRows[r-1])){ctx.moveTo(0,y(r));ctx.lineTo(cvs.width,y(r));}});
+  viewCols.forEach((id,s)=>{if(s&&code(id)!==code(viewCols[s-1])){ctx.moveTo(x(s),0);ctx.lineTo(x(s),cvs.height);}});
   ctx.stroke();
-  const x=cols.indexOf(selected[1])*dx,y=rows.indexOf(selected[0])*dy;
-  for(const [ink,size] of [["white",4],["#101010",2]]){ctx.strokeStyle=ink;ctx.lineWidth=size;
-    ctx.strokeRect(x-Math.max(0,(9-dx)/2),y-Math.max(0,(9-dy)/2),Math.max(9,dx),Math.max(9,dy));}
+  highlight();
 }
 function locate(ev){
   const b=by("matrix").getBoundingClientRect();
   const index=(v,l,ids)=>ids[Math.max(0, Math.min(ids.length-1,Math.floor(v/l*ids.length)))];
-  return [index(ev.clientY-b.top,b.height,rows),index(ev.clientX-b.left,b.width,cols)];
+  return [index(ev.clientY-b.top,b.height,viewRows),index(ev.clientX-b.left,b.width,viewCols)];
 }
 by("matrix").onclick=ev=>{if(selected){selected=locate(ev);update();}};
 by("matrix").onpointermove=ev=>{
@@ -174,17 +244,38 @@ by("matrix").onpointermove=ev=>{
 };
 by("matrix").onpointerleave=()=>by("tip").hidden=true;
 by("matrix").onkeydown=ev=>{
-  if(!selected||!ev.key.startsWith("Arrow"))return;
-  ev.preventDefault();const vertical=["ArrowUp","ArrowDown"].includes(ev.key), ids=vertical?rows:cols;
-  const i=vertical?0:1,step=["ArrowUp","ArrowLeft"].includes(ev.key)?-1:1;
-  selected[i]=ids[(ids.indexOf(selected[i])+step+ids.length)%ids.length];update();
+  if(!selected)return;
+  if(ev.key==="Home"||ev.key==="End"){
+    ev.preventDefault();
+    const at=ev.key==="Home"?0:-1;
+    selected[1]=cols.at(at);
+    if(ev.ctrlKey||ev.metaKey)selected[0]=rows.at(at);
+  }else if(ev.key.startsWith("Arrow")){
+    ev.preventDefault();
+    const vertical=["ArrowUp","ArrowDown"].includes(ev.key), ids=vertical?rows:cols;
+    const i=vertical?0:1,step=["ArrowUp","ArrowLeft"].includes(ev.key)?-1:1;
+    selected[i]=ids[(ids.indexOf(selected[i])+step+ids.length)%ids.length];
+  }else return;
+  update();
 };
-by("next").onclick=()=>{
+function advance(eligible){
+  if(mode)by("raw").onclick();
   const n=cols.length*rows.length,start=rows.indexOf(selected[0])*cols.length+cols.indexOf(selected[1]);
   for(let s=1;s<=n;s++){
     const v=(s+start)%n,i=rows[Math.floor(v/cols.length)],j=cols[v%cols.length];
-    if(grid[i][j][0]<1){selected=[i,j];update();break;}
+    if(eligible(i,j)){selected=[i,j];update();break;}
   }
+}
+by("next").onclick=()=>advance((i,j)=>grid[i][j][0]<1);
+by("gap").onclick=()=>{
+  advance((i,j)=>grid[i][j][0]!==grid[j][i][0]);
+  by("matrix").focus();
+};
+by("zoom").onclick=()=>{
+  zoomed=!zoomed;
+  by("zoom").setAttribute("aria-pressed",zoomed);
+  paint();
+  by("matrix").focus();
 };
 by("reverse").onclick=()=>{
   [by("source").value,by("target").value]=[by("target").value,by("source").value];
@@ -198,12 +289,23 @@ for(const id of ["raw","translated"])by(id).onclick=()=>{
   for(const item of ["raw","translated"])by(item).setAttribute("aria-pressed",item===id);
   paint();
 };
-for(const button of document.querySelectorAll("[data-game]")) button.onclick=()=>{
-  game=button.dataset.game;
-  for(const item of document.querySelectorAll("[data-game]"))item.setAttribute("aria-pressed",item===button);
-  load();
-};
+function choose(current,worked=false){
+  game=current;
+  for(const item of document.querySelectorAll("[data-game]"))item.setAttribute("aria-pressed",item.dataset.game===game);
+  load(worked);
+}
+for(const button of document.querySelectorAll("[data-game]"))button.onclick=()=>choose(button.dataset.game);
+function resetSample(worked){
+  by("cell").value="11";
+  by("source").value="main";by("target").value="panel";by("perfect").checked=true;
+  zoomed=false;mode=0;
+  for(const id of ["raw","translated","zoom"])by(id).setAttribute("aria-pressed",id==="raw");
+  choose(worked?"circuit":game,worked);
+  if(worked&&selected)by("pairTitle").focus();
+}
+by("worked").onclick=()=>resetSample(true);
+by("matched").onclick=()=>resetSample(false);
 by("legend").innerHTML="<span>0%</span>"+colors.map(c=>'<i style="background:'+c+'"></i>').join("")+"<span>100%</span>";
-by("cell").onchange=load;
+by("cell").onchange=()=>load();
 new ResizeObserver(paint).observe(by("plot"));
-try {load();} catch(error) {showError();throw error;}
+load();
