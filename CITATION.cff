@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata from this file."
+title: "Crossplay"
+type: software
+authors:
+  - family-names: "Abdul-Hadi"
+    given-names: "Nazeeh"
+    orcid: "https://orcid.org/0009-0002-8713-2577"
+repository-code: "https://github.com/nazeeh111/Crossplay"
+version: "1.0.0"
+license: MIT
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25341593"
+    description: "Zenodo version DOI: Measuring coordination after a partner swap"
+  - type: doi
+    value: "10.5281/zenodo.25341592"
+    description: "Zenodo concept DOI: Measuring coordination after a partner swap"
